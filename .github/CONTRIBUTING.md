@@ -35,6 +35,22 @@ Clone your fork, then install the dev dependencies:
 composer install
 ```
 
+## Docs
+
+Preview the docs at `/open-source/rubric/docs`, the path they have on the docs site:
+
+```bash
+composer serve
+```
+
+Links between pages start with `/open-source/rubric/docs`. Check them, and the examples, as CI does:
+
+```bash
+CACHE_STORE=array vendor/bin/testbench rubric:check
+```
+
+Publishing a release on GitHub also publishes its docs, through `.github/workflows/docs.yml`. The workflow needs the Actions variable `RUBRIC_WEBHOOK_URL` and the Actions secret `RUBRIC_WEBHOOK_SECRET`.
+
 ## Lint
 
 Lint your code:

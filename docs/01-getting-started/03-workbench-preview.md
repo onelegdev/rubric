@@ -5,7 +5,7 @@ description: Write and preview a package's docs inside the package's own reposit
 
 # Workbench preview
 
-A package has no app of its own to show docs in. [Orchestra Testbench](https://packages.tools/testbench) gives it one, called the workbench, and Rubric renders the package's `docs/` folder there. Readers get the docs later, from a [docs site](/docs/serving/delivering-docs).
+A package has no app of its own to show docs in. [Orchestra Testbench](https://packages.tools/testbench) gives it one, called the workbench, and Rubric renders the package's `docs/` folder there. Readers get the docs later, from a [docs site](/open-source/rubric/docs/serving/delivering-docs).
 
 ## Step 1: Install Rubric and Testbench
 
@@ -88,6 +88,6 @@ CACHE_STORE=array vendor/bin/testbench rubric:check
 
 ## Next steps
 
-- [Show running examples](/docs/writing-docs/live-code) of the package's components.
-- [Publish the docs](/docs/serving/delivering-docs) to a docs site from CI.
-- [Plan branches and releases](/docs/serving/package-workflow) so the docs match what readers install.
+- [Show running examples](/open-source/rubric/docs/writing-docs/live-code) of the package's components.
+- [Publish the docs](/open-source/rubric/docs/serving/delivering-docs) to a docs site from CI.
+- [Plan branches and releases](/open-source/rubric/docs/serving/package-workflow) so the docs match what readers install.

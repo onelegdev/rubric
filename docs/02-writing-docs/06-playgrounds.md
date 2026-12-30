@@ -8,7 +8,7 @@ A playground renders one of your Blade components with controls for the props yo
 
 <x-rubric::playground file="callout" />
 
-Use a playground when a component has options worth trying. To show one particular use of it, write a [live example](/docs/writing-docs/live-code#live-examples) instead. Playgrounds need a [trusted project](/docs/getting-started/configuration#trust).
+Use a playground when a component has options worth trying. To show one particular use of it, write a [live example](/open-source/rubric/docs/writing-docs/live-code#live-examples) instead. Playgrounds need a [trusted project](/open-source/rubric/docs/getting-started/configuration#trust).
 
 ## Declaring a playground
 
@@ -54,4 +54,4 @@ The component and its props come from your docs; only the values come from the r
 
 ## Versions that aren't installed
 
-A playground needs the version's code, so it runs live only where examples do ([live code](/docs/writing-docs/live-code)). Other versions and untrusted projects show the props table and the component's default usage instead.
+A playground needs the version's code, so it runs live only where examples do ([live code](/open-source/rubric/docs/writing-docs/live-code)). Other versions and untrusted projects show the props table and the component's default usage instead.

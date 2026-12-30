@@ -6,7 +6,7 @@ description: Install Rubric, render your first page and put it in your app's lay
 
 This guide adds docs to a Laravel app: you install Rubric, write a page, move it into your app's design and prepare it for production. Follow the steps in order; you have a working page after step 3.
 
-Documenting a package instead? Start with the [workbench preview](/docs/getting-started/workbench-preview).
+Documenting a package instead? Start with the [workbench preview](/open-source/rubric/docs/getting-started/workbench-preview).
 
 ## Requirements
 
@@ -128,9 +128,9 @@ Run `php artisan rubric:install` again. It now checks this layout and the styles
 |---|---|---|
 | `'layouts::docs'`, a layout of your own | You want docs that match your site. **Recommended.** | Nothing, but you maintain the layout |
 | `null`, your app's main layout | That layout works for everyone who may read the docs, signed in or not | Pages fail with a server error for guests if the layout reads `auth()->user()`, as the sidebar of Laravel's Livewire starter kit does |
-| `'rubric::layouts.standalone'` | You want docs without a Node build, or your Tailwind classes have a prefix | Your header, footer and theme, and the [Flux kit](/docs/customizing/kits#the-flux-kit) |
+| `'rubric::layouts.standalone'` | You want docs without a Node build, or your Tailwind classes have a prefix | Your header, footer and theme, and the [Flux kit](/open-source/rubric/docs/customizing/kits#the-flux-kit) |
 
-With `null`, Rubric uses `layouts::app` or `components.layouts.app`, and the standalone layout when the app has neither. See [configuration](/docs/getting-started/configuration#layout) for the details.
+With `null`, Rubric uses `layouts::app` or `components.layouts.app`, and the standalone layout when the app has neither. See [configuration](/open-source/rubric/docs/getting-started/configuration#layout) for the details.
 
 ## Step 5: Check the docs
 
@@ -151,7 +151,7 @@ php artisan optimize
 Rubric hooks into it and builds its page list and search index. Run it on every deploy: once it has run, Rubric looks for changed docs only the next time it runs.
 
 ::: warning Docs are public
-Anyone can read them unless you say otherwise. To limit who can, add `auth` to the project's `middleware` or define a [`viewRubric` gate](/docs/getting-started/configuration#access).
+Anyone can read them unless you say otherwise. To limit who can, add `auth` to the project's `middleware` or define a [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access).
 :::
 
 ## When something looks wrong
@@ -167,7 +167,7 @@ Anyone can read them unless you say otherwise. To limit who can, add `auth` to t
 
 ## Next steps
 
-- [Organize your pages](/docs/writing-docs/pages-and-navigation) into groups and tabs.
-- [Write callouts and code blocks](/docs/writing-docs/markdown).
-- [Show running examples](/docs/writing-docs/live-code) of your components.
-- [Change how the docs look](/docs/customizing/kits).
+- [Organize your pages](/open-source/rubric/docs/writing-docs/pages-and-navigation) into groups and tabs.
+- [Write callouts and code blocks](/open-source/rubric/docs/writing-docs/markdown).
+- [Show running examples](/open-source/rubric/docs/writing-docs/live-code) of your components.
+- [Change how the docs look](/open-source/rubric/docs/customizing/kits).

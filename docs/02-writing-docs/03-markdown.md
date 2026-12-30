@@ -6,7 +6,7 @@ description: CommonMark, GitHub Flavored Markdown, containers, code groups and c
 
 Rubric renders [CommonMark](https://commonmark.org) with the GitHub Flavored Markdown additions: tables, task lists, strikethrough and autolinks. Level two to four headings get anchors, and level two and three headings are listed under "On this page".
 
-Everything on this page works in every project, trusted or not. [Components](/docs/writing-docs/components) such as cards and steps need a trusted project.
+Everything on this page works in every project, trusted or not. [Components](/open-source/rubric/docs/writing-docs/components) such as cards and steps need a trusted project.
 
 ## Containers
 
@@ -86,4 +86,4 @@ return [
 
 ## Blade stays text
 
-Docs often show Blade, so text in Markdown is never compiled as Blade. `{{ $user->name }}`, `@if` and `hello@example.com` render exactly as written. Only component tags, live examples and `+live` fences run; see [live code](/docs/writing-docs/live-code).
+Docs often show Blade, so text in Markdown is never compiled as Blade. `{{ $user->name }}`, `@if` and `hello@example.com` render exactly as written. Only component tags, live examples and `+live` fences run; see [live code](/open-source/rubric/docs/writing-docs/live-code).

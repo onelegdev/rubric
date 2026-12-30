@@ -11,11 +11,11 @@ Docs about Blade and Livewire are best shown running. Choose how by what you wan
 |---|---|---|---|
 | [Example file](#live-examples) | The result above its source | You show a component in use. **Recommended** | Needs a trusted project |
 | [`+live` fence](#inline-blade) | The result above its source | The example is a few lines of Blade | Needs a trusted project. It can't define a Livewire component, and other pages can't reuse it |
-| [Playground](/docs/writing-docs/playgrounds) | A component with controls for its props | Readers should try the options | Needs a trusted project and a YAML file |
+| [Playground](/open-source/rubric/docs/writing-docs/playgrounds) | A component with controls for its props | Readers should try the options | Needs a trusted project and a YAML file |
 | [Snippet](#snippets) | Source only | The code can't run on a page, or the project is untrusted | Nothing runs |
 | [Component tag](#components-in-markdown) | The result only | You want the component itself, not its code | Needs a trusted project, or shows as text |
 
-A project whose docs live in the app is trusted unless it sets `trusted` to `false`. Delivered docs must [opt in](/docs/getting-started/configuration#trust).
+A project whose docs live in the app is trusted unless it sets `trusted` to `false`. Delivered docs must [opt in](/open-source/rubric/docs/getting-started/configuration#trust).
 
 ## Live examples
 
@@ -124,7 +124,7 @@ The command renders every example and `+live` block of `1.x` against the current
 
 ## Checking docs
 
-`rubric:check` renders every page and example in every version and follows every internal link. In a package's workbench, [run it with `CACHE_STORE=array`](/docs/getting-started/workbench-preview#step-5-check-the-docs-in-ci). It fails on invalid frontmatter, broken links and redirects, missing snippets and examples that throw, so a package's CI fails when its docs break:
+`rubric:check` renders every page and example in every version and follows every internal link. In a package's workbench, [run it with `CACHE_STORE=array`](/open-source/rubric/docs/getting-started/workbench-preview#step-5-check-the-docs-in-ci). It fails on invalid frontmatter, broken links and redirects, missing snippets and examples that throw, so a package's CI fails when its docs break:
 
 ```bash
 php artisan rubric:check

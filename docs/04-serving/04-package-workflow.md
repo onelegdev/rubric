@@ -5,7 +5,7 @@ description: A recommended way to branch, release and publish a package's docs, 
 
 # Package workflow
 
-This page is for package authors who publish their docs to a [docs site](/docs/serving/delivering-docs). It describes one way to work with branches, releases and docs that keeps the three in step.
+This page is for package authors who publish their docs to a [docs site](/open-source/rubric/docs/serving/delivering-docs). It describes one way to work with branches, releases and docs that keeps the three in step.
 
 `composer require acme/widgets` installs the latest release, not what is on `main`. The docs should describe that release too. If they were published on every push to `main`, readers would find features they can't install yet.
 
@@ -23,7 +23,7 @@ This page is for package authors who publish their docs to a [docs site](/docs/s
 | You release `v1.4.1` from the same branch | `1.4.1` | `1.x` now describes 1.4.1 |
 | You release `v2.0.0` | `2.0.0` | `2.x` appears and becomes latest. `1.x` stays, with an "Older version" banner |
 
-The [workflow in the delivery guide](/docs/serving/delivering-docs#step-3-add-the-workflow) does this: it runs when a release is published on GitHub, checks out its tag and publishes the docs as that major version.
+The [workflow in the delivery guide](/open-source/rubric/docs/serving/delivering-docs#step-3-add-the-workflow) does this: it runs when a release is published on GitHub, checks out its tag and publishes the docs as that major version.
 
 ## Write docs with the code
 
@@ -37,7 +37,7 @@ since: "1.4"
 ---
 ```
 
-Use the [`since` badge](/docs/writing-docs/live-code#components-in-markdown) for a single option or section.
+Use the [`since` badge](/open-source/rubric/docs/writing-docs/live-code#components-in-markdown) for a single option or section.
 
 ## While you are on 0.x
 
