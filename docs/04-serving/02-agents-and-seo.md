@@ -50,7 +50,7 @@ Mcp::web('mcp/docs', DocsServer::class);
 Mcp::local('docs', DocsServer::class);
 ```
 
-The server's route runs none of the project's `middleware`, so add authentication or `throttle` to it yourself, such as `->middleware('auth:sanctum')`. Every call asks the [`viewRubric` gate](/docs/getting-started/configuration#access), and the tools list only the projects the reader may see. Searches count against the same `rubric-search` rate limiter as the search dialog.
+The server's route runs none of the project's `middleware`, so add authentication or `throttle` to it yourself, such as `->middleware('auth:sanctum')`. Every call asks the [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access), and the tools list only the projects the reader may see. Searches count against the same `rubric-search` rate limiter as the search dialog.
 
 ## Search engines
 
@@ -58,7 +58,7 @@ The server's route runs none of the project's `middleware`, so add authenticatio
 - **Sitemaps.** Each project serves `sitemap.xml` below its prefix, listing canonical URLs only. Unmaintained versions are left out.
 - **noindex.** Pages, Markdown and `llms.txt` of unmaintained versions are sent with `X-Robots-Tag: noindex`.
 
-Markdown, `llms.txt` and sitemaps ask the [`viewRubric` gate](/docs/getting-started/configuration#access) like pages do.
+Markdown, `llms.txt` and sitemaps ask the [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access) like pages do.
 
 ## HTTP caching
 
@@ -66,4 +66,4 @@ Agents and crawlers fetch the same files again and again. Markdown, `llms.txt`, 
 
 These responses are `private`, unless the project's `middleware` sets other cache headers: `llms.txt` and sitemaps leave out versions the reader may not see, so a shared cache must not hand one reader's file to another. Pages send no `ETag`, because each render gives the page's Livewire components new ids. Livewire also sends every page that holds a component, and every page holds the search dialog, with `Cache-Control: no-store`.
 
-Don't put pages behind a CDN or a `cache.headers:public` middleware. A page carries the reader's CSRF token and whatever the app's layout shows a signed-in reader, and search and playgrounds need the session: Livewire's update requests always run the `web` group and check that token. Pages are cached on the server instead, as described under [commands](/docs/reference/commands).
+Don't put pages behind a CDN or a `cache.headers:public` middleware. A page carries the reader's CSRF token and whatever the app's layout shows a signed-in reader, and search and playgrounds need the session: Livewire's update requests always run the `web` group and check that token. Pages are cached on the server instead, as described under [commands](/open-source/rubric/docs/reference/commands).

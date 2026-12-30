@@ -42,7 +42,7 @@ See [configuration](/docs/getting-started/configuration).
 | Link | Works? |
 |---|---|
 | `/docs/getting-started/configuration` | Yes, and `rubric:check` fails if the page doesn't exist. **Recommended.** |
-| `/docs/{{version}}/getting-started/configuration` | The same, for docs with [versions](/docs/writing-docs/versions#links-between-pages): it keeps readers in their version |
+| `/docs/{{version}}/getting-started/configuration` | The same, for docs with [versions](/open-source/rubric/docs/writing-docs/versions#links-between-pages): it keeps readers in their version |
 | `configuration` or `../components/button` | The browser resolves it from the page's URL. `rubric:check` doesn't check it |
 | `02-configuration.md` | No. The path on disk isn't a URL |
 
@@ -56,7 +56,7 @@ Rubric serves pages, not the other files in the docs folder. Put images in your 
 ![The dashboard](/images/docs/dashboard.png)
 ```
 
-Docs that are [delivered to a docs site](/docs/serving/delivering-docs) can't bring images along. Host those somewhere public and use the full `https://` URL.
+Docs that are [delivered to a docs site](/open-source/rubric/docs/serving/delivering-docs) can't bring images along. Host those somewhere public and use the full `https://` URL.
 
 ## Headings and collapsible groups
 
@@ -124,6 +124,6 @@ redirects:
 - `pinned` adds links above the generated sidebar.
 - `tabs` splits the sidebar into [tabs](#tabs).
 - `redirects` maps old paths to new ones, or to absolute URLs. Only trusted projects may redirect to another site; in an untrusted project such a redirect is a 404 and fails `rubric:check`.
-- `versions`, at the root of the docs folder only, declares [version folders](/docs/writing-docs/versions).
+- `versions`, at the root of the docs folder only, declares [version folders](/open-source/rubric/docs/writing-docs/versions).
 
 An unknown key fails loudly instead of being ignored.

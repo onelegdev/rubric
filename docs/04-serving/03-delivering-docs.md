@@ -23,7 +23,7 @@ The steps below set up the recommended way. The others are described under [writ
 
 ## Publish from a package's CI
 
-You need two repositories: the docs site, a Laravel app with [Rubric installed](/docs/getting-started/installation), and the package, with its docs in `docs/` and a working [workbench preview](/docs/getting-started/workbench-preview).
+You need two repositories: the docs site, a Laravel app with [Rubric installed](/open-source/rubric/docs/getting-started/installation), and the package, with its docs in `docs/` and a working [workbench preview](/open-source/rubric/docs/getting-started/workbench-preview).
 
 ### Step 1: Prepare the docs site
 
@@ -54,7 +54,7 @@ Add a project for the package:
 ],
 ```
 
-- `trusted` lets the docs show their components and example previews. Leave it out for packages you don't control, and see [what that takes away](/docs/getting-started/configuration#trust).
+- `trusted` lets the docs show their components and example previews. Leave it out for packages you don't control, and see [what that takes away](/open-source/rubric/docs/getting-started/configuration#trust).
 - `local` suits a single server that keeps its files between deploys. For anything else, see [storage disk](#storage-disk).
 
 Deploy the site. It now accepts docs at `https://docs.example.com/rubric/webhook`, and `/docs/widgets` has no pages until the first ones arrive.
@@ -66,9 +66,9 @@ Publish when you release the package, not when you push to `main`. `composer req
 | Publish | Readers see | Choose it when |
 |---|---|---|
 | On each release | What they install. **Recommended** | The package has releases |
-| On each push | What is on the branch, released or not | You want to [show an upcoming version](/docs/serving/package-workflow#show-an-upcoming-version), or the package has no releases |
+| On each push | What is on the branch, released or not | You want to [show an upcoming version](/open-source/rubric/docs/serving/package-workflow#show-an-upcoming-version), or the package has no releases |
 
-The next step sets up publishing on each release. [Package workflow](/docs/serving/package-workflow) shows how branches, releases and docs fit together over time.
+The next step sets up publishing on each release. [Package workflow](/open-source/rubric/docs/serving/package-workflow) shows how branches, releases and docs fit together over time.
 
 ### Step 3: Add the workflow
 
@@ -105,7 +105,7 @@ The label is made from the tag: `v1.4.0` and `v1.4.1` both publish as `1.x`, and
 
 GitHub runs the workflow as it is in the tagged commit, so add it, and the dev dependency on Rubric, to every branch you release from. Run `rubric:check` in the workflow that tests your pull requests too, so broken docs are found before the release.
 
-`widgets` is the project's handle, which must be the same in the workbench and on the docs site. In the workbench it's the package's name without its vendor, unless you [configure the project yourself](/docs/getting-started/workbench-preview#step-4-use-the-docs-sites-url).
+`widgets` is the project's handle, which must be the same in the workbench and on the docs site. In the workbench it's the package's name without its vendor, unless you [configure the project yourself](/open-source/rubric/docs/getting-started/workbench-preview#step-4-use-the-docs-sites-url).
 
 ### Step 4: Release
 
@@ -177,7 +177,7 @@ On GitHub Actions the branch or tag comes from `GITHUB_REF_TYPE` and `GITHUB_REF
 
 ## Version folders on one branch
 
-We recommend [publishing each release](/docs/serving/package-workflow) under its major version, because publishing then takes snapshots of each version's examples. A package can instead keep every version as a folder on `main`, declared in `docs/docs.yaml`:
+We recommend [publishing each release](/open-source/rubric/docs/serving/package-workflow) under its major version, because publishing then takes snapshots of each version's examples. A package can instead keep every version as a folder on `main`, declared in `docs/docs.yaml`:
 
 ```yaml title="docs/docs.yaml"
 versions:
@@ -187,7 +187,7 @@ versions:
 
 `rubric:publish widgets` then sends every folder in one bundle, so it takes no `--label`: the folders name the versions. Leave it out of the [workflow](#step-3-add-the-workflow) too. Their options, `status`, `security_until` and `aliases`, travel with them, and the docs site's config overrides them. The bundle replaces the project's versions on the docs site, so deleting a folder removes its version. A version whose files didn't change keeps its revision.
 
-Only the folder that matches the installed version, or latest when the project sets no `package`, gets fresh snapshots. The others keep the snapshots committed with [`rubric:snapshot`](/docs/writing-docs/live-code), or show their examples as source, because their code isn't installed.
+Only the folder that matches the installed version, or latest when the project sets no `package`, gets fresh snapshots. The others keep the snapshots committed with [`rubric:snapshot`](/open-source/rubric/docs/writing-docs/live-code), or show their examples as source, because their code isn't installed.
 
 ## Writing into a bucket
 
@@ -201,7 +201,7 @@ Keep `--url`: without it, the docs site serves its cached copy until its cache i
 
 ## Pull from git
 
-Use this when you can't add a workflow to the package. Pulled docs never run anywhere before they reach the site, so their examples show as source, or as the snapshots committed with [`rubric:snapshot`](/docs/reference/commands#rubricsnapshot).
+Use this when you can't add a workflow to the package. Pulled docs never run anywhere before they reach the site, so their examples show as source, or as the snapshots committed with [`rubric:snapshot`](/open-source/rubric/docs/reference/commands#rubricsnapshot).
 
 A `git` project maps each version to a branch or tag:
 
@@ -222,7 +222,7 @@ A `git` project maps each version to a branch or tag:
 
 A ref that is a branch shows what is on that branch, released or not. To show only what is released, name a tag, such as `'ref' => 'v2.1.0'`, and change it with each release.
 
-Add `'trusted' => true` if you control the repository. Without it, components, snapshots and raw HTML [don't show](/docs/getting-started/configuration#trust).
+Add `'trusted' => true` if you control the repository. Without it, components, snapshots and raw HTML [don't show](/open-source/rubric/docs/getting-started/configuration#trust).
 
 Then fetch the docs:
 
@@ -252,7 +252,7 @@ For a private repository, give the server read access with an SSH key or a token
 
 A `disk` project serves the versions it receives, so its config needs no `versions` list. Add one only for options such as `'1.x' => ['status' => 'unmaintained']`.
 
-A bundle published under one label, or a pulled ref, is one version. A bundle from a package that keeps [version folders](/docs/writing-docs/versions) holds them all, and replaces every version of the project (see [version folders on one branch](#version-folders-on-one-branch)). A project receives its versions in one of these ways only: once it has received them one way, the docs site refuses them the other way. The docs site also refuses a bundle of one version or a pulled ref whose `docs.yaml` declares `versions`, instead of serving its folders as sections of one version. The config of a `disk` or `git` project can't declare version folders, because they come with the delivery.
+A bundle published under one label, or a pulled ref, is one version. A bundle from a package that keeps [version folders](/open-source/rubric/docs/writing-docs/versions) holds them all, and replaces every version of the project (see [version folders on one branch](#version-folders-on-one-branch)). A project receives its versions in one of these ways only: once it has received them one way, the docs site refuses them the other way. The docs site also refuses a bundle of one version or a pulled ref whose `docs.yaml` declares `versions`, instead of serving its folders as sections of one version. The config of a `disk` or `git` project can't declare version folders, because they come with the delivery.
 
 ## Live examples
 
@@ -297,6 +297,6 @@ The webhook listens at `POST /rubric/webhook` (`rubric.webhook.path`) once a sec
 
 `rubric:publish` signs each request with the current time. The webhook refuses a signature that is more than five minutes off, and takes each one only once, so a captured upload can't be sent again to roll a version back. It answers a repeated signature with `409`, unless the first request failed on the server. The record lives in the cache store, so servers behind a load balancer need a shared one, such as Redis or the database. GitHub signs only the body of its push events, so they aren't deduplicated. Sending one again only queues a pull, which skips refs whose commit is already stored. For the same reason a GitHub signature reaches only GitHub's `push` and `ping` events: bundles, `clear` and `pull` need `rubric:publish`'s signature.
 
-A sender whose requests the webhook refuses, unsigned, wrongly signed or too large, is slowed down by the `rubric-webhook` [rate limiter](/docs/getting-started/configuration#rate-limits): after ten in a minute it gets `429`. Requests signed with a secret never count.
+A sender whose requests the webhook refuses, unsigned, wrongly signed or too large, is slowed down by the `rubric-webhook` [rate limiter](/open-source/rubric/docs/getting-started/configuration#rate-limits): after ten in a minute it gets `429`. Requests signed with a secret never count.
 
 Deliveries to one project take turns, because each rewrites the project's list of versions. One that waits more than 30 seconds for its turn gets `503` with `Retry-After`, and can be sent again as it was. `rubric:publish` does that by itself.

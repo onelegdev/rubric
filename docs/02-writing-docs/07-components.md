@@ -4,12 +4,12 @@ description: Tabs, code groups, cards, steps, file trees and tables in trusted d
 
 # Components
 
-Rubric's components are Blade tags you write on lines of their own in Markdown. They only render in [trusted projects](/docs/getting-started/configuration#trust); an untrusted project shows them as text. Where Markdown can do the same, prefer it, because it works everywhere:
+Rubric's components are Blade tags you write on lines of their own in Markdown. They only render in [trusted projects](/open-source/rubric/docs/getting-started/configuration#trust); an untrusted project shows them as text. Where Markdown can do the same, prefer it, because it works everywhere:
 
 | You want | Use | Instead of |
 |---|---|---|
-| A callout | [`::: tip`](/docs/writing-docs/markdown#containers) | `<x-rubric::callout>` |
-| Code in tabs | [`::: code-group`](/docs/writing-docs/markdown#containers) | `<x-rubric::code-group>` |
+| A callout | [`::: tip`](/open-source/rubric/docs/writing-docs/markdown#containers) | `<x-rubric::callout>` |
+| Code in tabs | [`::: code-group`](/open-source/rubric/docs/writing-docs/markdown#containers) | `<x-rubric::code-group>` |
 | A table | A Markdown table | `<x-rubric::table>` |
 
 Tabs, cards, steps and file trees have no Markdown counterpart. Each component renders through the project's kit. Leave a blank line after an opening tag and before a closing one, so the Markdown between them renders.
@@ -50,7 +50,7 @@ Tabs with the same `sync` value follow each other: picking a tab in one picks th
 
 ## Code groups
 
-A code group is tabs over code blocks. When a reader picks a tab, every code group on the page that has a tab with that label switches to it. The [`::: code-group` container](/docs/writing-docs/markdown#containers) is shorter and works in untrusted docs too; the component lets a panel hold more than code.
+A code group is tabs over code blocks. When a reader picks a tab, every code group on the page that has a tab with that label switches to it. The [`::: code-group` container](/open-source/rubric/docs/writing-docs/markdown#containers) is shorter and works in untrusted docs too; the component lets a panel hold more than code.
 
 ````markdown
 <x-rubric::code-group>
@@ -97,14 +97,14 @@ A card frames a short block, with an optional `title`. A link card leads to anot
 Branches or folders, each with its own sidebar.
 </x-rubric::card>
 
-<x-rubric::link-card title="Kits" href="/docs/customizing/kits" description="Change how every component looks." />
+<x-rubric::link-card title="Kits" href="/open-source/rubric/docs/customizing/kits" description="Change how every component looks." />
 ```
 
 <x-rubric::card title="Versions">
 Branches or folders, each with its own sidebar.
 </x-rubric::card>
 
-<x-rubric::link-card title="Kits" href="/docs/customizing/kits" description="Change how every component looks." />
+<x-rubric::link-card title="Kits" href="/open-source/rubric/docs/customizing/kits" description="Change how every component looks." />
 
 Links to pages on the same site open with `wire:navigate`; links to other sites open normally.
 
@@ -171,7 +171,7 @@ Markdown tables cover most needs. `<x-rubric::table>` draws one through the kit 
 Pages inside a group or tab show breadcrumbs above the content, from the sidebar's groups, as on this page. Override `breadcrumbs` in a kit to change or hide them. Each item has a `label` and an optional `href`; the last item is the current page:
 
 ```blade
-<x-rubric::breadcrumbs :items="[['label' => 'Customizing', 'href' => '/docs/customizing/kits'], ['label' => 'Kits']]" />
+<x-rubric::breadcrumbs :items="[['label' => 'Customizing', 'href' => '/open-source/rubric/docs/customizing/kits'], ['label' => 'Kits']]" />
 ```
 
-<x-rubric::breadcrumbs :items="[['label' => 'Customizing', 'href' => '/docs/customizing/kits'], ['label' => 'Kits']]" />
+<x-rubric::breadcrumbs :items="[['label' => 'Customizing', 'href' => '/open-source/rubric/docs/customizing/kits'], ['label' => 'Kits']]" />

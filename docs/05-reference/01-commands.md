@@ -27,11 +27,11 @@ php artisan rubric:install
 php artisan rubric:install --force
 ```
 
-Publishes `config/rubric.php`, keeping a file that exists unless you pass `--force`. Then finds the layout each project renders in, whether one it names or your app's `layouts::app` or `components.layouts.app`, and warns when it doesn't echo `$slot`, `$title`, or the description, canonical and noindex tags, with the lines to add. It also warns when the layout, or a view of your app that it includes, reads the signed-in user without checking that there is one, unless the project's `middleware` requires `auth`. It reads the files without rendering them, so still open a page while signed out. Last, it prints the `@source` line that lets your Tailwind build scan Rubric's views, relative to `resources/css/app.css`, unless that file already has it, and warns when that file gives Tailwind's classes a prefix. It changes no file but the config. See [installation](/docs/getting-started/installation#step-4-use-your-apps-design).
+Publishes `config/rubric.php`, keeping a file that exists unless you pass `--force`. Then finds the layout each project renders in, whether one it names or your app's `layouts::app` or `components.layouts.app`, and warns when it doesn't echo `$slot`, `$title`, or the description, canonical and noindex tags, with the lines to add. It also warns when the layout, or a view of your app that it includes, reads the signed-in user without checking that there is one, unless the project's `middleware` requires `auth`. It reads the files without rendering them, so still open a page while signed out. Last, it prints the `@source` line that lets your Tailwind build scan Rubric's views, relative to `resources/css/app.css`, unless that file already has it, and warns when that file gives Tailwind's classes a prefix. It changes no file but the config. See [installation](/open-source/rubric/docs/getting-started/installation#step-4-use-your-apps-design).
 
 ## rubric:cache and rubric:clear
 
-Rubric registers both with `optimize` and `optimize:clear`, so a deploy that runs `php artisan optimize` needs no extra step. `rubric:cache` fails on a project whose config can't be read, which stops the deploy. Everything they build lives in the cache store set by `RUBRIC_CACHE_STORE`, and pages rebuild on their own when docs change, so neither is needed in local development. See [search](/docs/serving/search).
+Rubric registers both with `optimize` and `optimize:clear`, so a deploy that runs `php artisan optimize` needs no extra step. `rubric:cache` fails on a project whose config can't be read, which stops the deploy. Everything they build lives in the cache store set by `RUBRIC_CACHE_STORE`, and pages rebuild on their own when docs change, so neither is needed in local development. See [search](/open-source/rubric/docs/serving/search).
 
 Cached manifests, search indexes and rendered pages, including the Markdown that `.md` URLs and `llms-full.txt` serve, are kept under a fingerprint of each version's files. Outside local development, a docs folder in your app is read at most once per request to work that fingerprint out. `rubric:cache` records it, and from then on requests read no folder until the next `rubric:cache` or `rubric:clear`, as `config:cache` does for config. A deploy that runs `optimize` is therefore all you need. If you change docs on a server without it, run `php artisan rubric:cache`. Delivered docs (`git` and `disk`) are keyed by their revision and never need this.
 
@@ -44,7 +44,7 @@ php artisan rubric:check
 php artisan rubric:check widgets
 ```
 
-Fails on project config that can't be read, including unknown keys and values of the wrong type, settings in `config/rubric.php` that are misspelled or name a disk, cache store or queue connection the app doesn't define, layouts and kits that don't exist, invalid frontmatter and `docs.yaml`, broken internal links and redirects, pages that one of the app's own routes hides, missing snippets, and examples and playgrounds that throw. Warns when a version that isn't installed has examples but no snapshots, and when a project sets `package` but no version matches the installed version. Run it in CI so broken docs fail the build. See [live code](/docs/writing-docs/live-code#checking-docs).
+Fails on project config that can't be read, including unknown keys and values of the wrong type, settings in `config/rubric.php` that are misspelled or name a disk, cache store or queue connection the app doesn't define, layouts and kits that don't exist, invalid frontmatter and `docs.yaml`, broken internal links and redirects, pages that one of the app's own routes hides, missing snippets, and examples and playgrounds that throw. Warns when a version that isn't installed has examples but no snapshots, and when a project sets `package` but no version matches the installed version. Run it in CI so broken docs fail the build. See [live code](/open-source/rubric/docs/writing-docs/live-code#checking-docs).
 
 ## rubric:snapshot
 
@@ -52,7 +52,7 @@ Fails on project config that can't be read, including unknown keys and values of
 php artisan rubric:snapshot widgets 1.x
 ```
 
-Renders every example and `+live` block of a version folder against the installed code and writes the HTML to that folder's `.snapshots/`. Commit the folder with the docs. See [versions that aren't installed](/docs/writing-docs/live-code#versions-that-arent-installed).
+Renders every example and `+live` block of a version folder against the installed code and writes the HTML to that folder's `.snapshots/`. Commit the folder with the docs. See [versions that aren't installed](/open-source/rubric/docs/writing-docs/live-code#versions-that-arent-installed).
 
 ## rubric:publish
 
@@ -66,11 +66,11 @@ vendor/bin/testbench rubric:publish widgets --url=https://docs.example.com/rubri
 | `--url=` | The docs site's webhook. The bundle is uploaded to it, or with `--disk` the webhook is told to clear its cache |
 | `--disk=s3` | Writes the bundle straight into a disk the docs site reads, such as a bucket |
 
-A project whose `docs.yaml` declares version folders is published whole: every folder goes in one bundle, which replaces the project's versions on the docs site. See [version folders on one branch](/docs/serving/delivering-docs#version-folders-on-one-branch).
+A project whose `docs.yaml` declares version folders is published whole: every folder goes in one bundle, which replaces the project's versions on the docs site. See [version folders on one branch](/open-source/rubric/docs/serving/delivering-docs#version-folders-on-one-branch).
 
 When the network fails or the docs site answers `429` or a `5xx` status, the request is sent twice more, after one and after five seconds, signed anew each time. Any other refusal fails the command at once.
 
-`RUBRIC_WEBHOOK_SECRET` must hold the docs site's secret. See [delivering docs](/docs/serving/delivering-docs#publish-from-a-packages-ci).
+`RUBRIC_WEBHOOK_SECRET` must hold the docs site's secret. See [delivering docs](/open-source/rubric/docs/serving/delivering-docs#publish-from-a-packages-ci).
 
 ## rubric:pull
 
@@ -79,7 +79,7 @@ php artisan rubric:pull
 php artisan rubric:pull gadgets --ref=main
 ```
 
-Shallow-clones each ref of every `git` project, or of one project, and keeps only its docs folder. Refs whose commit hasn't moved are skipped. `--ref` pulls only the versions on that branch or tag. See [pull from git](/docs/serving/delivering-docs#pull-from-git).
+Shallow-clones each ref of every `git` project, or of one project, and keeps only its docs folder. Refs whose commit hasn't moved are skipped. `--ref` pulls only the versions on that branch or tag. See [pull from git](/open-source/rubric/docs/serving/delivering-docs#pull-from-git).
 
 ## rubric:secret
 
@@ -91,7 +91,7 @@ php artisan rubric:secret --show
 
 Generates a random secret, adds it to `.env` and prints it, so you can save the same one in the package's CI. Without a project it sets `RUBRIC_WEBHOOK_SECRET`, which signs for every project without a secret of its own. With one it sets a variable named after the project's handle, such as `RUBRIC_WIDGETS_SECRET`, and prints the line for `config/rubric.php` when the project has no secret there.
 
-A secret that is already set is kept unless you pass `--force`. `--show` prints a new secret and changes no file, for a host that keeps environment variables in its dashboard. See [delivering docs](/docs/serving/delivering-docs#step-1-prepare-the-docs-site).
+A secret that is already set is kept unless you pass `--force`. `--show` prints a new secret and changes no file, for a host that keeps environment variables in its dashboard. See [delivering docs](/open-source/rubric/docs/serving/delivering-docs#step-1-prepare-the-docs-site).
 
 ## rubric:kit
 
@@ -100,4 +100,4 @@ php artisan rubric:kit mary
 php artisan rubric:kit mary --copy
 ```
 
-Writes a view per component to `resources/views/vendor/rubric/kits/mary/`. `--copy` copies the default markup instead of including it, and `--force` overwrites views that exist. See [kits](/docs/customizing/kits#your-own-kit).
+Writes a view per component to `resources/views/vendor/rubric/kits/mary/`. `--copy` copies the default markup instead of including it, and `--force` overwrites views that exist. See [kits](/open-source/rubric/docs/customizing/kits#your-own-kit).

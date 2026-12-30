@@ -14,7 +14,7 @@ Rubric splits each page at its level-two and level-three headings, so a result o
 
 ## The search index
 
-Search indexes are kept in Laravel's cache store, together with a fingerprint of the version's files. When a page changes, its version is indexed again on the next search, so search never shows stale results and needs nothing in local development. Once `rubric:cache` has run in production, it records that fingerprint, and changes count from the next `rubric:cache` (see [commands](/docs/reference/commands#rubriccache-and-rubricclear)).
+Search indexes are kept in Laravel's cache store, together with a fingerprint of the version's files. When a page changes, its version is indexed again on the next search, so search never shows stale results and needs nothing in local development. Once `rubric:cache` has run in production, it records that fingerprint, and changes count from the next `rubric:cache` (see [commands](/open-source/rubric/docs/reference/commands#rubriccache-and-rubricclear)).
 
 In production, build every index ahead of time. `php artisan optimize` does this for you, because Rubric registers its commands with it:
 
@@ -33,7 +33,7 @@ Choose the cache store in `config/rubric.php`. `null` uses your app's default st
 
 ## Access
 
-The dialog asks the [`viewRubric` gate](/docs/getting-started/configuration#access) on every query, so a version a reader can't open is never searched for them. Queries count against the `rubric-search` [rate limiter](/docs/getting-started/configuration#rate-limits).
+The dialog asks the [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access) on every query, so a version a reader can't open is never searched for them. Queries count against the `rubric-search` [rate limiter](/open-source/rubric/docs/getting-started/configuration#rate-limits).
 
 ## Your own driver
 

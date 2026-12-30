@@ -1,0 +1,55 @@
+name: docs
+
+# Publishes docs/ to the docs site when a release is published, so the site
+# describes what `composer require` installs. Run it by hand from a branch only
+# when that branch's docs match the latest release, as for the first publish.
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: 8.5
+          extensions: dom, curl, libxml, mbstring, zip, fileinfo, sqlite, pdo_sqlite, bcmath, intl
+          tools: composer:v2
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer update --prefer-stable --prefer-dist --no-interaction --no-progress --no-scripts
+          composer run prepare
+
+      # A tag publishes as its major version, so v0.2.1 becomes 0.x. A branch
+      # gets its version from the branch alias in composer.json.
+      - name: Publish the docs
+        run: |
+          label=()
+
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            label=(--label="${version%%.*}.x")
+          fi
+
+          vendor/bin/testbench rubric:publish rubric "${label[@]}" --url="$RUBRIC_WEBHOOK_URL"
+        env:
+          # The workbench caches in a database a fresh checkout does not have.
+          CACHE_STORE: array
+          RUBRIC_WEBHOOK_URL: ${{ vars.RUBRIC_WEBHOOK_URL }}
+          RUBRIC_WEBHOOK_SECRET: ${{ secrets.RUBRIC_WEBHOOK_SECRET }}

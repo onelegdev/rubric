@@ -4,7 +4,7 @@ description: Projects, routes and layouts in config/rubric.php.
 
 # Configuration
 
-This page is a reference for `config/rubric.php`. To set up your first project, follow [installation](/docs/getting-started/installation) instead.
+This page is a reference for `config/rubric.php`. To set up your first project, follow [installation](/open-source/rubric/docs/getting-started/installation) instead.
 
 ## Projects
 
@@ -45,11 +45,11 @@ These are all the keys, with their defaults:
 | `prefix`, `domain` | Where its [routes](#routes) live. `prefix` defaults to `docs/{handle}` |
 | `middleware` | The middleware its pages run |
 | `layout` | The [layout](#layout) pages render in |
-| `kit` | [How components look](/docs/customizing/kits) |
-| `package` | The Composer package whose installed version [runs examples live](/docs/writing-docs/live-code#versions-that-arent-installed) |
+| `kit` | [How components look](/open-source/rubric/docs/customizing/kits) |
+| `package` | The Composer package whose installed version [runs examples live](/open-source/rubric/docs/writing-docs/live-code#versions-that-arent-installed) |
 | `trusted` | Whether its docs may [run code](#trust). `true` for the `path` driver, `false` for `disk` and `git` |
 | `source` | [Where the docs come from](#sources) |
-| `versions`, `default` | [Which versions](/docs/writing-docs/versions) it serves, and which one is at unversioned URLs |
+| `versions`, `default` | [Which versions](/open-source/rubric/docs/writing-docs/versions) it serves, and which one is at unversioned URLs |
 
 ## Sources
 
@@ -59,7 +59,7 @@ These are all the keys, with their defaults:
 | `disk` | A package's CI, which publishes them | You build a docs site for packages |
 | `git` | A git repository, which this app pulls | You build a docs site, and can't add a publishing step to the package's CI |
 
-[Delivering docs](/docs/serving/delivering-docs) explains `disk` and `git`, and what each can't do. Their `source.secret` gives the project a webhook secret of its own, in place of `webhook.secret`.
+[Delivering docs](/open-source/rubric/docs/serving/delivering-docs) explains `disk` and `git`, and what each can't do. Their `source.secret` gives the project a webhook secret of its own, in place of `webhook.secret`.
 
 ## Mistakes in the config
 
@@ -89,7 +89,7 @@ Rubric::url('widgets', 'getting-started/installation', '1.3.x');
 
 ## Layout
 
-Set `layout` to the name of a view. We recommend [a layout made for docs](/docs/getting-started/installation#create-the-layout), such as `'layouts::docs'`, which is the file `resources/views/layouts/docs.blade.php`.
+Set `layout` to the name of a view. We recommend [a layout made for docs](/open-source/rubric/docs/getting-started/installation#create-the-layout), such as `'layouts::docs'`, which is the file `resources/views/layouts/docs.blade.php`.
 
 With `layout` left as `null`, Rubric uses the first of these that exists:
 
@@ -121,12 +121,12 @@ A trusted project's docs can run Blade and PHP on your server, so trust only doc
 |---|---|---|
 | Markdown, containers, code blocks, snippets | Yes | Yes |
 | Raw HTML | Rendered | Escaped |
-| [Component tags](/docs/writing-docs/components), such as tabs, cards and steps | Rendered | Shown as text |
-| [Live examples](/docs/writing-docs/live-code) | Run, or show their snapshots | Source only, without snapshots |
-| [Playgrounds](/docs/writing-docs/playgrounds) | Run | Props table only |
+| [Component tags](/open-source/rubric/docs/writing-docs/components), such as tabs, cards and steps | Rendered | Shown as text |
+| [Live examples](/open-source/rubric/docs/writing-docs/live-code) | Run, or show their snapshots | Source only, without snapshots |
+| [Playgrounds](/open-source/rubric/docs/writing-docs/playgrounds) | Run | Props table only |
 | Redirects to other sites | Yes | No |
 
-Projects with the `path` driver are trusted unless they set `trusted` to `false`. Projects with the `disk` or `git` driver are untrusted unless they set it to `true`. For those, whoever holds the webhook secret that signs for the project can run PHP on your server, so give them a [secret of their own](/docs/serving/delivering-docs#a-secret-per-project).
+Projects with the `path` driver are trusted unless they set `trusted` to `false`. Projects with the `disk` or `git` driver are untrusted unless they set it to `true`. For those, whoever holds the webhook secret that signs for the project can run PHP on your server, so give them a [secret of their own](/open-source/rubric/docs/serving/delivering-docs#a-secret-per-project).
 
 ## Access
 
@@ -136,7 +136,7 @@ Docs are public by default. To require a signed-in user for a whole project, add
 'middleware' => ['web', 'auth'],
 ```
 
-To decide per reader, project or version, define a `viewRubric` gate. We recommend it for anything private: middleware runs when a reader opens a page, while Rubric also asks the gate on every search, every playground change and every call to the [MCP server](/docs/serving/agents-and-seo#mcp-server), which runs none of the project's middleware. The gate receives the project and the version being read, which is `null` for an unversioned project:
+To decide per reader, project or version, define a `viewRubric` gate. We recommend it for anything private: middleware runs when a reader opens a page, while Rubric also asks the gate on every search, every playground change and every call to the [MCP server](/open-source/rubric/docs/serving/agents-and-seo#mcp-server), which runs none of the project's middleware. The gate receives the project and the version being read, which is `null` for an unversioned project:
 
 ```php title="app/Providers/AppServiceProvider.php"
 use Illuminate\Support\Facades\Gate;
@@ -189,7 +189,7 @@ The rest of `config/rubric.php` applies to every project:
 | `queue.queue` | `RUBRIC_QUEUE` | the connection's default | The queue for those pulls |
 | `search.driver` | | `local` | `local`, or a class that implements `SearchDriver` |
 
-[Delivering docs](/docs/serving/delivering-docs) covers storage and the webhook, and [search](/docs/serving/search) covers the cache and the driver.
+[Delivering docs](/open-source/rubric/docs/serving/delivering-docs) covers storage and the webhook, and [search](/open-source/rubric/docs/serving/search) covers the cache and the driver.
 
 `rubric:check` fails on an unknown key, a value of the wrong type, and a disk, cache store or queue connection that isn't defined in the app's `filesystems`, `cache` or `queue` config. It reads config only, so an unreachable bucket or store doesn't fail it.
 
@@ -201,7 +201,7 @@ Rubric needs only its config published, which `rubric:install` does. The rest is
 |---|---|---|
 | `rubric-lang` | The translations, to `lang/vendor/rubric` | You want to translate or reword buttons, banners and labels |
 | `rubric-assets` | The standalone layout's stylesheet, to `public/vendor/rubric` | You want the web server to serve it without booting Laravel. Publish it again after each package update |
-| `rubric-views` | Every view, to `resources/views/vendor/rubric` | Rarely: published views don't follow package updates. [Override a component](/docs/customizing/kits#override-a-component) instead |
+| `rubric-views` | Every view, to `resources/views/vendor/rubric` | Rarely: published views don't follow package updates. [Override a component](/open-source/rubric/docs/customizing/kits#override-a-component) instead |
 
 ```bash
 php artisan vendor:publish --tag=rubric-lang
