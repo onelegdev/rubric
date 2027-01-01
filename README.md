@@ -2,17 +2,18 @@
 
 Beautiful documentation for Livewire/Laravel.
 
-[![Packagist](https://img.shields.io/packagist/v/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
-[![PHP from Packagist](https://img.shields.io/packagist/php-v/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
-[![Laravel versions](https://badge.laravel.cloud/badge/onelegdev/rubric?style=flat)](https://packagist.org/packages/onelegdev/rubric)
-[![GitHub Workflow Status (main)](https://img.shields.io/github/actions/workflow/status/onelegdev/rubric/tests.yml?branch=main&label=Tests&style=flat-square)](https://github.com/onelegdev/rubric/actions)
-[![Total Downloads](https://img.shields.io/packagist/dt/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
+[![Packagist](https://img.shields.io/packagist/v/onelegdev/rubric.svg?style=flat)](https://packagist.org/packages/onelegdev/rubric)
+[![PHP versions](https://badge.laravel.cloud/php-badge/onelegdev/rubric)](https://packagist.org/packages/onelegdev/rubric)
+[![Laravel versions](https://badge.laravel.cloud/badge/onelegdev/rubric)](https://packagist.org/packages/onelegdev/rubric)
+[![Livewire versions](https://badge.laravel.cloud/livewire-badge/onelegdev/rubric)](https://packagist.org/packages/onelegdev/rubric)
+[![GitHub Workflow Status (main)](https://img.shields.io/github/actions/workflow/status/onelegdev/rubric/tests.yml?branch=main&label=Tests&style=flat)](https://github.com/onelegdev/rubric/actions)
+[![Total Downloads](https://img.shields.io/packagist/dt/onelegdev/rubric.svg?style=flat)](https://packagist.org/packages/onelegdev/rubric)
+[![License](https://img.shields.io/packagist/l/onelegdev/rubric.svg?style=flat)](LICENSE.md)
+[![Laravel Boost skill](https://badge.laravel.cloud/boost-badge.svg)](https://github.com/laravel/boost)
 
 Rubric is a Livewire-native documentation engine. It renders Markdown docs inside your Laravel app, in your app's own layout, with runnable Blade and Livewire examples, several versions per project and several projects per site.
 
-[![Read the documentation](https://img.shields.io/badge/Read_the_documentation-2563eb?style=for-the-badge)](https://onelegdev.com/open-source/rubric/docs)
-
-The documentation is written with Rubric, so it is also the demo.
+The [documentation](https://onelegdev.com/open-source/rubric/docs) is written with Rubric, so it is also the demo.
 
 ## Features
 
