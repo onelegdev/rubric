@@ -22,6 +22,7 @@ return [
     ],
     'code' => [
         'copy' => 'Copy code',
+        'copy_lines' => 'Copy highlighted lines',
         'copied' => 'Copied',
     ],
     'menu' => 'Menu',

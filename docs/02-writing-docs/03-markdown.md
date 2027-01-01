@@ -84,7 +84,7 @@ return [
 ];
 ```
 
-Every code block has a button that copies its code to the clipboard. Browsers only allow this over HTTPS or on `localhost`; elsewhere the button selects the code, ready to copy by hand.
+Every code block has a button that copies its code to the clipboard, and a block with highlighted lines has a second button that copies only those. Browsers only allow this over HTTPS or on `localhost`; elsewhere the button selects the code, ready to copy by hand.
 
 ## Blade stays text
 
