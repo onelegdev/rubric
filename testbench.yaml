@@ -4,31 +4,11 @@ providers:
   - Onelegdev\Rubric\RubricServiceProvider
   - Workbench\App\Providers\WorkbenchServiceProvider
 
-migrations:
-  - workbench/database/migrations
-
-seeders:
-  - Workbench\Database\Seeders\DatabaseSeeder
-
 workbench:
   start: '/open-source/rubric/docs'
   install: true
   health: false
-  discovers:
-    web: true
-    api: true
-    commands: true
-    components: false
-    factories: true
-    views: false
   build:
-    - asset-publish
     - create-sqlite-db
     - db-wipe
     - migrate-fresh
-  assets:
-    - laravel-assets
-  sync:
-    - from: storage
-      to: workbench/storage
-      reverse: true
