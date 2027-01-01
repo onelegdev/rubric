@@ -66,3 +66,9 @@ Run all tests:
 ```bash
 composer test
 ```
+
+Line coverage needs PCOV or Xdebug, and fails below 94%:
+
+```bash
+composer test:coverage
+```
