@@ -47,6 +47,10 @@ abstract class TestCase extends Orchestra
         // Search indexes live in the cache; a fresh Testbench skeleton has no cache table.
         $app['config']->set('cache.default', 'array');
 
+        // Tests that migrate must not touch the workbench's database file, which
+        // a served workbench uses: Testbench rolls their migrations back.
+        $app['config']->set('database.default', 'testing');
+
         if ($this->projectsAtBoot !== []) {
             $app['config']->set('rubric.projects', $this->projectsAtBoot);
         }

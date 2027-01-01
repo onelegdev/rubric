@@ -84,6 +84,8 @@ return [
 ];
 ```
 
+Every code block has a button that copies its code to the clipboard, and a block with highlighted lines has a second button that copies only those. Browsers only allow this over HTTPS or on `localhost`; elsewhere the button selects the code, ready to copy by hand.
+
 ## Blade stays text
 
 Docs often show Blade, so text in Markdown is never compiled as Blade. `{{ $user->name }}`, `@if` and `hello@example.com` render exactly as written. Only component tags, live examples and `+live` fences run; see [live code](/open-source/rubric/docs/writing-docs/live-code).

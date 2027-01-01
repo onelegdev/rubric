@@ -253,6 +253,8 @@ it('keeps the markers Rubric and its tests rely on in every kit', function (stri
         ->and($render('<x-rubric::table :columns="$columns" :rows="$rows" />', $samples['table']))->toContain('data-rubric-table', 'Type', 'int')
         ->and($render('<x-rubric::tabs><x-rubric::tab label="npm">A</x-rubric::tab><x-rubric::tab label="pnpm">B</x-rubric::tab></x-rubric::tabs>'))->toContain('data-rubric-tabs', 'role="tab"', 'data-rubric-tab="pnpm"', 'aria-controls=')
         ->and($render('<x-rubric::code-group><x-rubric::tab label="npm">A</x-rubric::tab></x-rubric::code-group>'))->toContain('data-rubric-code-group', 'data-sync="code-group"', 'data-rubric-tab="npm"')
+        ->and($render('<x-rubric::code><pre>code</pre></x-rubric::code>'))->toContain('data-rubric-copy-code', 'aria-label="Copy code"', 'x-on:click="copy(\'all\')"', 'x-ref="code"')->not->toContain('data-rubric-copy-code="lines"')
+        ->and($render('<x-rubric::code><pre><span class="line highlight">code</span></pre></x-rubric::code>'))->toContain('data-rubric-copy-code="all"', 'data-rubric-copy-code="lines"', 'aria-label="Copy highlighted lines"')
         ->and($render('<x-rubric::file-tree><ul><li>src/<ul><li>Rubric.php</li></ul></li></ul></x-rubric::file-tree>'))->toContain('data-rubric-file-tree', 'data-directory', 'Rubric.php')
         ->and($render('<x-rubric::steps><ol><li>Install</li></ol></x-rubric::steps>'))->toContain('data-rubric-steps', 'Install')
         ->and($render('<x-rubric::search-trigger />'))->toContain('data-rubric-search-trigger', "\$dispatch('rubric-search')")
