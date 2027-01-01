@@ -6,6 +6,17 @@
 
 @source "../views";
 
+/* The standalone layout's theme toggle sets the class on the html element. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+    color-scheme: light;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+
 [x-cloak] {
     display: none !important;
 }

@@ -23,6 +23,22 @@ it('uses the standalone layout when the app has none', function () {
     $this->get('/handbook')->assertOk()->assertSee('vendor/rubric/rubric.css', false);
 });
 
+it('offers a light, dark and system theme in the standalone layout', function () {
+    handbookWithLayout($this);
+
+    $this->get('/handbook')
+        ->assertOk()
+        ->assertSeeInOrder(['window.rubricTheme', 'vendor/rubric/rubric.css', '</head>'], false)
+        ->assertSeeInOrder(['data-rubric-theme', 'aria-label="Light"', 'aria-label="Dark"', 'aria-label="System"'], false);
+});
+
+it('leaves the theme to the app inside an app layout', function () {
+    View::addNamespace('layouts', __DIR__.'/../Fixtures/views/layouts');
+    handbookWithLayout($this);
+
+    $this->get('/handbook')->assertOk()->assertDontSee('rubricTheme', false);
+});
+
 it('prefers the Livewire 4 layouts::app layout', function () {
     View::addNamespace('layouts', __DIR__.'/../Fixtures/views/layouts');
     View::addLocation(__DIR__.'/../Fixtures/views');

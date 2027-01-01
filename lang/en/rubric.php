@@ -25,6 +25,12 @@ return [
         'copy_lines' => 'Copy highlighted lines',
         'copied' => 'Copied',
     ],
+    'theme' => [
+        'label' => 'Theme',
+        'light' => 'Light',
+        'dark' => 'Dark',
+        'system' => 'System',
+    ],
     'menu' => 'Menu',
     'tabs' => 'Sections',
     'pager' => 'Pages',

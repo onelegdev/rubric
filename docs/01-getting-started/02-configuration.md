@@ -99,6 +99,8 @@ With `layout` left as `null`, Rubric uses the first of these that exists:
 
 Name the standalone layout yourself to use it in an app that has one of the others.
 
+The standalone layout's header lets readers choose a light or dark theme, or follow their system, which is the default. The browser remembers the choice. In your own layout, dark mode follows your app's Tailwind setup.
+
 The layout receives these variables:
 
 | Variable | What it holds | If the layout leaves it out |
