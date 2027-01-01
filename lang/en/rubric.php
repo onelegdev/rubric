@@ -20,6 +20,10 @@ return [
         'chatgpt' => 'Open in ChatGPT',
         'prompt' => 'Read :url so I can ask questions about it.',
     ],
+    'code' => [
+        'copy' => 'Copy code',
+        'copied' => 'Copied',
+    ],
     'menu' => 'Menu',
     'tabs' => 'Sections',
     'pager' => 'Pages',
