@@ -1,20 +1,22 @@
 <div align="center">
-    <h1>Rubric</h1>
-</div>
 
-<p align="center">
-    <a href="https://packagist.org/packages/onelegdev/rubric"><img src="https://img.shields.io/packagist/v/onelegdev/rubric.svg?style=flat-square" alt="Packagist"></a>
-    <a href="https://packagist.org/packages/onelegdev/rubric"><img src="https://img.shields.io/packagist/php-v/onelegdev/rubric.svg?style=flat-square" alt="PHP from Packagist"></a>
-    <a href="https://packagist.org/packages/onelegdev/rubric"><img src="https://badge.laravel.cloud/badge/onelegdev/rubric?style=flat" alt="Laravel versions"></a>
-    <a href="https://github.com/onelegdev/rubric/actions"><img alt="GitHub Workflow Status (main)" src="https://img.shields.io/github/actions/workflow/status/onelegdev/rubric/tests.yml?branch=main&label=Tests&style=flat-square"></a>
-    <a href="https://packagist.org/packages/onelegdev/rubric"><img src="https://img.shields.io/packagist/dt/onelegdev/rubric.svg?style=flat-square" alt="Total Downloads"></a>
-</p>
+# Rubric
+
+[![Packagist](https://img.shields.io/packagist/v/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
+[![PHP from Packagist](https://img.shields.io/packagist/php-v/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
+[![Laravel versions](https://badge.laravel.cloud/badge/onelegdev/rubric?style=flat)](https://packagist.org/packages/onelegdev/rubric)
+[![GitHub Workflow Status (main)](https://img.shields.io/github/actions/workflow/status/onelegdev/rubric/tests.yml?branch=main&label=Tests&style=flat-square)](https://github.com/onelegdev/rubric/actions)
+[![Total Downloads](https://img.shields.io/packagist/dt/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
+
+</div>
 
 Beautiful documentation for Livewire/Laravel.
 
 Rubric is a Livewire-native documentation engine. It renders Markdown docs inside your Laravel app, in your app's own layout, with runnable Blade and Livewire examples, several versions per project and several projects per site.
 
-**[Read the documentation →](https://onelegdev.com/open-source/rubric/docs)** It is written with Rubric, so it is also the demo.
+[![Read the documentation](https://img.shields.io/badge/Read_the_documentation-2563eb?style=for-the-badge)](https://onelegdev.com/open-source/rubric/docs)
+
+The documentation is written with Rubric, so it is also the demo.
 
 ## Features
 
