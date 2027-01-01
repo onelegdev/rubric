@@ -1,16 +1,12 @@
-<div align="center">
-
 # Rubric
+
+Beautiful documentation for Livewire/Laravel.
 
 [![Packagist](https://img.shields.io/packagist/v/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
 [![PHP from Packagist](https://img.shields.io/packagist/php-v/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
 [![Laravel versions](https://badge.laravel.cloud/badge/onelegdev/rubric?style=flat)](https://packagist.org/packages/onelegdev/rubric)
 [![GitHub Workflow Status (main)](https://img.shields.io/github/actions/workflow/status/onelegdev/rubric/tests.yml?branch=main&label=Tests&style=flat-square)](https://github.com/onelegdev/rubric/actions)
 [![Total Downloads](https://img.shields.io/packagist/dt/onelegdev/rubric.svg?style=flat-square)](https://packagist.org/packages/onelegdev/rubric)
-
-</div>
-
-Beautiful documentation for Livewire/Laravel.
 
 Rubric is a Livewire-native documentation engine. It renders Markdown docs inside your Laravel app, in your app's own layout, with runnable Blade and Livewire examples, several versions per project and several projects per site.
 
