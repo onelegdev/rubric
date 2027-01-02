@@ -1,15 +1,17 @@
 @props(['label', 'collapsible' => false, 'open' => true, 'href' => null, 'title' => null, 'badge' => null, 'current' => false])
 
 @if ($collapsible)
-    {{-- The sidebar persists across pages, so the group around the new page opens itself. --}}
+    {{-- The sidebar persists across pages, so the group around the new page opens itself.
+         Nested links are indented by padding, not margin, so they mark the current page on the outer list's line.
+         The indent grows in two steps because a CSS variable can't refer to itself. --}}
     <details
         data-rubric-nav-group
         @if ($open) open @endif
         x-data
         x-on:livewire:navigated.document="$nextTick(() => { if ($el.querySelector('[data-current]')) $el.open = true })"
-        {{ $attributes }}
+        {{ $attributes->class('[--rubric-outer-indent:var(--rubric-indent,1rem)]') }}
     >
-        <summary class="-ml-px flex cursor-pointer list-none items-center gap-2 border-l border-transparent py-1 pr-2 pl-4 font-medium text-zinc-700 hover:text-zinc-950 has-data-current:border-zinc-950 dark:text-zinc-300 dark:hover:text-white dark:has-data-current:border-white [&::-webkit-details-marker]:hidden">
+        <summary class="-ml-px flex cursor-pointer list-none items-center gap-2 border-l border-transparent py-1 pr-2 pl-[var(--rubric-indent,1rem)] font-medium text-zinc-700 hover:text-zinc-950 has-data-current:border-zinc-950 dark:text-zinc-300 dark:hover:text-white dark:has-data-current:border-white [&::-webkit-details-marker]:hidden">
             @if ($href)
                 <a
                     href="{{ $href }}"
@@ -30,14 +32,14 @@
             <svg class="size-3.5 shrink-0 text-zinc-400 transition-transform [details[open]>summary>&]:rotate-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg>
         </summary>
 
-        <ul class="ml-4 border-l border-zinc-200 dark:border-zinc-800">
+        <ul class="[--rubric-indent:calc(var(--rubric-outer-indent)+1rem)]">
             {{ $slot }}
         </ul>
     </details>
 @else
     <div {{ $attributes->class('pt-6') }}>
-        <p class="mb-2 text-xs font-semibold tracking-wide text-zinc-950 uppercase dark:text-white">{{ $label }}</p>
-        <ul class="border-l border-zinc-200 dark:border-zinc-800">
+        <p class="mb-2 [[data-rubric-nav-group]_&]:pl-[var(--rubric-indent,1rem)] text-xs font-semibold tracking-wide text-zinc-950 uppercase dark:text-white">{{ $label }}</p>
+        <ul class="border-l border-zinc-200 dark:border-zinc-800 [[data-rubric-nav-group]_&]:border-l-0">
             {{ $slot }}
         </ul>
     </div>
