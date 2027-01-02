@@ -24,8 +24,8 @@
             <x-rubric::sidebar :project="$project" :navigation="$sidebar" :url="$url" :current="$page->slug" class="mt-4" />
         </details>
 
-        <div class="mb-6 flex items-center gap-3">
-            <x-rubric::search-trigger class="min-w-0 flex-1 lg:hidden" />
+        <div class="mb-6 flex items-center gap-3 lg:hidden">
+            <x-rubric::search-trigger class="min-w-0 flex-1" />
             <x-rubric::page-actions :markdown="$markdown" class="ml-auto" />
         </div>
 
@@ -38,6 +38,11 @@
         @if ($page->frontMatter->since)
             <x-rubric::since :version="$page->frontMatter->since" class="mb-4" />
         @endif
+
+        {{-- Floated, so a heading from the Markdown sits beside it on wide screens. --}}
+        <div class="float-right ml-6 hidden lg:block">
+            <x-rubric::page-actions :markdown="$markdown" />
+        </div>
 
         <article>
             <x-rubric::prose>
