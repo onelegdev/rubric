@@ -1,11 +1,11 @@
 @if ($tabs !== [])
-    <x-rubric::nav.tabs :tabs="$tabs" class="mx-auto w-full max-w-(--breakpoint-2xl) px-4 sm:px-6 lg:px-8" />
+    <x-rubric::nav.tabs :tabs="$tabs" class="mx-auto w-full max-w-(--rubric-width,var(--breakpoint-2xl)) px-(--rubric-gutter,1rem) sm:px-(--rubric-gutter,1.5rem) lg:px-(--rubric-gutter,2rem)" />
 @endif
 
 <div
     data-rubric-project="{{ $project->handle }}"
     @if ($version) data-rubric-version="{{ $version->label }}" @endif
-    class="mx-auto flex w-full max-w-(--breakpoint-2xl) items-start gap-10 px-4 sm:px-6 lg:px-8"
+    class="mx-auto flex w-full max-w-(--rubric-width,var(--breakpoint-2xl)) items-start gap-10 px-(--rubric-gutter,1rem) sm:px-(--rubric-gutter,1.5rem) lg:px-(--rubric-gutter,2rem)"
 >
     {{-- The navigation gets the height that search and versions leave; @persist wraps it in an element of its own. --}}
     <aside class="sticky top-(--rubric-offset,3.5rem) hidden max-h-[calc(100vh-var(--rubric-offset,3.5rem))] w-64 shrink-0 flex-col py-8 lg:flex [&>[x-persist]]:flex [&>[x-persist]]:min-h-0">

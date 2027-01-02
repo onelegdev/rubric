@@ -100,3 +100,16 @@ test("a theme that drops the kit's colour families loses only their classes", ()
         assert.ok(dropped.some((colour) => name.includes(colour)), `${name} uses no dropped colour`);
     }
 });
+
+test("a layout can set the docs' width and margins, which keep their defaults otherwise", () => {
+    for (const css of [reference, readFileSync(join(root, 'public/rubric.css'), 'utf8')]) {
+        const compact = css.replace(/\s+/g, '');
+
+        assert.ok(compact.includes('--breakpoint-2xl:96rem'));
+        assert.ok(compact.includes('max-width:var(--rubric-width,var(--breakpoint-2xl))'));
+
+        for (const gutter of ['1rem', '1.5rem', '2rem']) {
+            assert.ok(compact.includes(`padding-inline:var(--rubric-gutter,${gutter})`), `no ${gutter} gutter`);
+        }
+    }
+});
