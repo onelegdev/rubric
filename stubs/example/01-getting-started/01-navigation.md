@@ -4,7 +4,7 @@ description: How files and folders become the sidebar.
 
 # Navigation
 
-Every Markdown file is a page, and every folder a group in the sidebar. These are the files behind the sidebar you see:
+Every Markdown file is a page, and every folder a group in the sidebar. These are the main files behind the sidebar you see:
 
 <x-rubric::file-tree>
 

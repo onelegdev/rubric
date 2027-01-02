@@ -277,7 +277,7 @@ onelegdev/rubric
 │   ├── Livewire/                      Search, Playground, LiveReload
 │   └── Console/                       Commands (install, example, cache, clear, pull, publish, snapshot, check, kit), AboutSection
 ├── docs/                              Rubric's own docs, rendered by Rubric
-├── stubs/example/                     the docs that rubric:example writes; `/{prefix}/` in links becomes the project's prefix
+├── stubs/                             the docs that rubric:example writes: example/, and versions/ with the folders beside it; `/{prefix}/` in links becomes the project's prefix
 ├── design/                            these notes; never shipped (export-ignore)
 ├── tests/
 │   ├── Fixtures/projects/             sample projects with 0.x … 3.0.0-beta.2
@@ -542,7 +542,7 @@ This repository uses the same path: Rubric's own `docs/` folder is what `compose
 | Command | What it does |
 |---|---|
 | `rubric:install {--force}` | Publishes config, finds the layout each project renders in, warns when it misses `$slot`, `$title` or the description, canonical and noindex tags or needs a signed-in user, and prints the Tailwind `@source` line relative to `resources/css/app.css`, warning when that file sets a Tailwind prefix |
-| `rubric:example {project=example}` | Writes example docs, without versions, to `resources/docs/{project}`, a configured project's folder or, in a workbench, the package's `docs/`, and prints the project's config when it has none. Needs an empty folder; refuses delivered and versioned projects |
+| `rubric:example {project=example}` | Writes two sets of example docs whose home pages link to each other: one version to `resources/docs/{project}`, and four version folders to `resources/docs/{project}-versions`, or to the folders of configured projects. Prints the config of projects that have none. A package's workbench gets only the versions, in `docs/`. Needs empty folders; refuses delivered projects and versions declared in config |
 | `rubric:cache`, `rubric:clear` | Builds or clears manifests and search indexes; both drop rendered pages, and `rubric:clear` also drops delivered bundles. Runs as part of `optimize` and `optimize:clear` |
 | `rubric:publish {project} {--label=} {--url=} {--disk=}` | Runs in the package's CI. Builds a bundle — Markdown, assets, snapshots, manifest — labelled from the branch alias in `composer.json`, the branch or tag name, or `--label`. With `--url` it uploads the bundle to the docs site's webhook. With `--disk` it writes the bundle into a bucket, then calls the webhook. With `versions: folders` in `docs.yaml` it bundles every version folder instead |
 | `rubric:pull {project?} {--ref=}` | Runs on the docs site, from the scheduler, a deploy script or a queued webhook job. Fetches configured git refs, docs folder only, onto the storage disk |

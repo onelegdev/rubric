@@ -26,7 +26,7 @@ php artisan rubric:install
 The installer publishes `config/rubric.php`, tells you which layout your pages will render in and prints a line for your Tailwind stylesheet. You need the last two when you [use your app's layout](/open-source/rubric/docs/customizing/layout), so ignore any warnings for now.
 
 ::: tip Want to look around first?
-Run `php artisan rubric:example`. It writes a dozen short example pages to `resources/docs/example` and prints a project to add to `config/rubric.php`. Open `/example` to see them, then continue with step 2 when you're ready to write your own. [More about the command](/open-source/rubric/docs/reference/commands#rubricexample).
+Run `php artisan rubric:example`. It writes example docs with and without versions, and prints two projects to add to `config/rubric.php`. Open `/example` to see them, then continue with step 2 when you're ready to write your own. [More about the command](/open-source/rubric/docs/reference/commands#rubricexample).
 :::
 
 ## Step 2: Add a project

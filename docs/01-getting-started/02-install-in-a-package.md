@@ -35,7 +35,7 @@ vendor/bin/testbench workbench:install
 ## Step 2: Write your first pages
 
 ::: tip Want to look around first?
-If the package has no `docs/` folder yet, run `vendor/bin/testbench rubric:example` instead of creating the files. It fills `docs/` with a dozen short example pages. Delete them before you write your own.
+If the package has no `docs/` folder yet, run `vendor/bin/testbench rubric:example` instead of creating the files. It fills `docs/` with example pages in four versions. Delete them before you write your own.
 :::
 
 Create two files:

@@ -5,23 +5,28 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Onelegdev\Rubric\Content\Loader;
+use Onelegdev\Rubric\Rubric;
 use Onelegdev\Rubric\Sources\PathSource;
+use Onelegdev\Rubric\Versions\Version;
 use Symfony\Component\Process\Process;
 
 /**
- * A project that reads an empty folder.
+ * The two projects the example is written for, each reading an empty folder.
  *
- * @param  array<string, mixed>  $config
  * @return array<string, array<string, mixed>>
  */
-function emptyProject(string $root, array $config = []): array
+function emptyProjects(string $root, string $prefix = 'guide'): array
 {
-    return ['guide' => [
-        'prefix' => 'guide',
+    $project = fn (string $folder, string $prefix): array => [
+        'prefix' => $prefix,
         'layout' => 'rubric::layouts.standalone',
-        'source' => ['driver' => 'path', 'path' => $root],
-        ...$config,
-    ]];
+        'source' => ['driver' => 'path', 'path' => $root.'/'.$folder],
+    ];
+
+    return [
+        'guide' => $project('single', $prefix),
+        'guide-versions' => $project('versions', trim($prefix.'/versions', '/')),
+    ];
 }
 
 beforeEach(function () {
@@ -29,45 +34,47 @@ beforeEach(function () {
     $this->base = docsFolder([]);
 });
 
-it('writes example docs for a new project and prints its config', function () {
+it('writes both examples for a new project and prints config that serves them', function () {
     $handle = 'example-'.bin2hex(random_bytes(6));
-    $target = resource_path('docs/'.$handle);
 
     try {
-        $this->artisan('rubric:example', ['project' => $handle])
-            ->expectsOutputToContain("'prefix' => '{$handle}'")
-            ->expectsOutputToContain("resource_path('docs/{$handle}')")
-            ->expectsOutputToContain('/'.$handle)
-            ->assertSuccessful();
+        expect(Artisan::call('rubric:example', ['project' => $handle]))->toBe(0);
 
-        expect($target.'/index.md')->toBeFile()
-            ->and(File::get($target.'/index.md'))->toContain("href=\"/{$handle}/getting-started/navigation\"");
+        $output = Artisan::output();
+        preg_match_all("/^ *'example-.*?^ *\],$/ms", $output, $matches);
 
-        // The printed config is valid, and serves the docs.
-        Artisan::call('rubric:example', ['project' => $handle.'-2']);
-        preg_match("/^ *'example-.*?^ *\],$/ms", Artisan::output(), $match);
+        expect($matches[0])->toHaveCount(2)
+            ->and($output)->toContain("open /{$handle} in");
 
-        $this->withProjects(eval('return ['.$match[0].'];'));
-        $this->get('/'.$handle.'-2')->assertOk()->assertSee('These are example docs');
+        $this->withProjects(eval('return ['.implode($matches[0]).'];'));
+
+        // The home pages lead to each other.
+        $this->get('/'.$handle)->assertOk()->assertSee("href=\"/{$handle}-versions\"", false);
+        $this->get("/{$handle}-versions")->assertOk()->assertSee("href=\"/{$handle}\"", false);
     } finally {
-        File::deleteDirectory($target);
-        File::deleteDirectory($target.'-2');
+        File::deleteDirectory(resource_path('docs/'.$handle));
+        File::deleteDirectory(resource_path("docs/{$handle}-versions"));
     }
 });
 
 it('writes docs that pass rubric:check under any prefix', function (string $prefix) {
-    $this->withProjects(emptyProject($this->base, ['prefix' => $prefix]));
+    $this->withProjects(emptyProjects($this->base, $prefix));
 
     $this->artisan('rubric:example', ['project' => 'guide'])
         ->doesntExpectOutputToContain('config/rubric.php')
         ->assertSuccessful();
 
-    $this->artisan('rubric:check', ['project' => 'guide'])
-        ->expectsOutputToContain('Checked 12 pages')
+    // The next command runs in a process of its own, and reads the versions again.
+    $this->app->forgetScopedInstances();
+
+    // No warning either: the older version brings its snapshots.
+    $this->artisan('rubric:check')
+        ->doesntExpectOutputToContain('no snapshots')
+        ->expectsOutputToContain('Checked 31 pages in 2 projects')
         ->assertSuccessful();
 
-    foreach (File::allFiles($this->base) as $file) {
-        expect($file->getContents())->not->toContain('{prefix}');
+    foreach (File::allFiles($this->base, true) as $file) {
+        expect($file->getContents())->not->toContain('{prefix}')->not->toContain('{card}');
     }
 
     $base = $prefix === '' ? '' : '/'.$prefix;
@@ -77,17 +84,41 @@ it('writes docs that pass rubric:check under any prefix', function (string $pref
     $this->get($base.'/start')->assertRedirect($base.'/getting-started/navigation');
 })->with(['guide', 'docs/acme', '']);
 
-it('leaves a folder with files alone', function () {
-    File::put($this->base.'/index.md', '# Mine');
-    $this->withProjects(emptyProject($this->base));
+it('shows a version in each role', function () {
+    $this->withProjects(emptyProjects($this->base));
+    $this->artisan('rubric:example', ['project' => 'guide'])->assertSuccessful();
+    $this->app->forgetScopedInstances();
+
+    $versions = app(Rubric::class)->versions('guide-versions');
+
+    expect(array_map(fn (Version $version): string => $versions->status($version)->value, $versions->all()))
+        ->toBe(['next', 'latest', 'maintained', 'unmaintained']);
+
+    $this->get('/guide/versions/live-code/examples')->assertOk()->assertSee('Clicked 0 times');
+    $this->get('/guide/versions/1.x/live-code/examples')->assertOk()->assertSee('Static preview')->assertSee('in 1.x.');
+    $this->get('/guide/versions/1.x')->assertOk()->assertSee('href="/guide/versions/1.x/getting-started/versions"', false);
+    $this->get('/guide/versions/beta')->assertRedirect();
+
+    // The snapshot is what rubric:snapshot writes for its example.
+    $snapshot = $this->base.'/versions/1.x/.snapshots/greeting.html';
+    $shipped = File::get($snapshot);
+    $this->artisan('rubric:snapshot', ['project' => 'guide-versions', 'version' => '1.x'])->assertSuccessful();
+
+    expect(File::get($snapshot))->toBe($shipped);
+});
+
+it('leaves folders with files alone', function (string $folder) {
+    File::ensureDirectoryExists($this->base.'/'.$folder);
+    File::put($this->base.'/'.$folder.'/index.md', '# Mine');
+    $this->withProjects(emptyProjects($this->base));
 
     $this->artisan('rubric:example', ['project' => 'guide'])
         ->expectsOutputToContain('already has files')
         ->assertFailed();
 
     expect(File::allFiles($this->base))->toHaveCount(1)
-        ->and(File::get($this->base.'/index.md'))->toBe('# Mine');
-});
+        ->and(File::get($this->base.'/'.$folder.'/index.md'))->toBe('# Mine');
+})->with(['single', 'versions']);
 
 it('refuses projects it cannot write for', function (string $handle, array $config, string $message) {
     config(['rubric.projects' => $config]);
@@ -98,7 +129,7 @@ it('refuses projects it cannot write for', function (string $handle, array $conf
 })->with([
     'a handle that is a path' => ['../guide', [], "can't be a project's handle"],
     'delivered docs' => ['guide', ['guide' => ['source' => ['driver' => 'disk']]], 'are delivered to it'],
-    'version folders' => ['guide', ['guide' => ['source' => ['driver' => 'path', 'path' => '/nowhere'], 'versions' => ['1.x']]], 'keeps its versions in folders'],
+    'version folders' => ['guide', ['guide' => ['source' => ['driver' => 'path', 'path' => '/nowhere'], 'versions' => ['1.x']]], 'sets its versions in config'],
     'invalid config' => ['guide', ['guide' => ['sorce' => []]], 'Unknown key [sorce]'],
 ]);
 
@@ -114,7 +145,8 @@ it('writes to the docs folder of a package in its workbench', function () {
 
     expect($process->getExitCode())->toBe(0, $process->getOutput().$process->getErrorOutput())
         ->and($process->getOutput())->toContain('open /docs in')->not->toContain('config/rubric.php')
-        ->and(File::get($this->base.'/docs/index.md'))->toContain('href="/docs/getting-started/navigation"');
+        ->and(File::get($this->base.'/docs/2.x/index.md'))->toContain('href="/docs/getting-started/navigation"')->toContain('href="/docs/getting-started/versions"')
+        ->and($this->base.'/docs/docs.yaml')->toBeFile();
 
     // The folder is now the package's own project, and no longer empty.
     $process = $run();
@@ -127,7 +159,7 @@ it('links to pages that the package docs have', function () {
     $slugs = array_keys((new Loader)->load(new PathSource(dirname(__DIR__, 2).'/docs'))->pages);
     $links = [];
 
-    foreach (File::allFiles(dirname(__DIR__, 2).'/stubs/example') as $file) {
+    foreach (File::allFiles(dirname(__DIR__, 2).'/stubs') as $file) {
         preg_match_all('~https://onelegdev\.com/open-source/rubric/docs/?([^)\s#"]*)~', $file->getContents(), $matches);
         $links = [...$links, ...$matches[1]];
     }
@@ -139,7 +171,7 @@ it('links to pages that the package docs have', function () {
 it('styles its examples with the standalone stylesheet', function () {
     $css = str_replace('\\', '', File::get(dirname(__DIR__, 2).'/public/rubric.css'));
 
-    foreach (File::glob(dirname(__DIR__, 2).'/stubs/example/examples/*.blade.php') as $file) {
+    foreach (File::glob(dirname(__DIR__, 2).'/stubs/{example,versions/*}/examples/*.blade.php', GLOB_BRACE) as $file) {
         preg_match_all('/class="([^"]+)"/', File::get($file), $matches);
 
         foreach (explode(' ', implode(' ', $matches[1])) as $class) {

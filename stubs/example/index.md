@@ -15,4 +15,6 @@ These are example docs, with a short page for each feature. Open a page in your 
 
 <x-rubric::link-card title="Layout" href="/{prefix}/components/layout" description="Tabs, steps, cards and file trees." />
 
+{card}
+
 When you're done, delete the folder and write your own pages. [Rubric's documentation](https://onelegdev.com/open-source/rubric/docs) explains each feature in full.
