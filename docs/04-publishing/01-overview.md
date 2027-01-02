@@ -27,4 +27,4 @@ A package keeps its docs next to its code. A **docs site** is a separate Laravel
 | Set up in the package | A workflow and a secret | A workflow, a secret and bucket credentials | Nothing |
 | Set up on the docs site | A secret | A secret and a bucket | A queue worker or the scheduler |
 
-[From a package](/open-source/rubric/docs/publishing/from-a-package) sets up the recommended way. [Running a docs site](/open-source/rubric/docs/publishing/running-a-docs-site) covers storage, limits, secrets and buckets.
+[From a package](/open-source/rubric/docs/publishing/from-a-package) sets up the recommended way. [Hosting a docs site](/open-source/rubric/docs/publishing/hosting-a-docs-site) lists what to set on Laravel Cloud, Forge and your own server. [Running a docs site](/open-source/rubric/docs/publishing/running-a-docs-site) covers storage, limits, secrets and buckets.

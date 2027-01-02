@@ -32,7 +32,11 @@ php artisan optimize
 
 Rubric hooks into it and builds its page list and search index. Run it on every deploy: once it has run, Rubric looks for changed docs only the next time it runs.
 
-If production shows old content, run `php artisan optimize` there.
+::: tip Laravel Cloud
+Cloud runs `optimize` in the build, before your migrations. Put `php artisan optimize --except=rubric` in the build commands and `php artisan rubric:cache` in the deploy commands, after `php artisan migrate --force`.
+:::
+
+If production shows old content, run `php artisan rubric:cache` there.
 
 ## Next steps
 

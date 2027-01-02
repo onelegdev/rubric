@@ -38,7 +38,7 @@ Add a project for the package:
 ```
 
 - `trusted` lets the docs show their components and example previews. Leave it out for packages you don't control, and see [what that takes away](/open-source/rubric/docs/reference/configuration#trust).
-- `local` suits a single server that keeps its files between deploys. For anything else, see [storage disk](/open-source/rubric/docs/publishing/running-a-docs-site#storage-disk).
+- `local` suits a single server that keeps its files between deploys. For Laravel Cloud, Forge or several servers, see [hosting a docs site](/open-source/rubric/docs/publishing/hosting-a-docs-site).
 
 Deploy the site. It now accepts docs at `https://docs.example.com/rubric/webhook`, and `/docs/widgets` has no pages until the first ones arrive.
 
@@ -144,4 +144,5 @@ CACHE_STORE=array vendor/bin/testbench rubric:check
 ## Next steps
 
 - [Plan releases and versions](/open-source/rubric/docs/publishing/releases-and-versions) so the docs match what readers install.
+- [Host the docs site](/open-source/rubric/docs/publishing/hosting-a-docs-site) on Laravel Cloud, Forge or your own server.
 - [Run the docs site](/open-source/rubric/docs/publishing/running-a-docs-site): storage, limits, secrets and live examples.

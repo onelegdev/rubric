@@ -4,7 +4,7 @@ description: Storage, limits, secrets, live examples and events on a site that s
 
 # Running a docs site
 
-This page is for whoever runs a [docs site](/open-source/rubric/docs/publishing/overview#what-a-docs-site-is). To connect the first package, follow [from a package](/open-source/rubric/docs/publishing/from-a-package). Come back here to choose storage, separate secrets or raise a limit.
+This page is for whoever runs a [docs site](/open-source/rubric/docs/publishing/overview#what-a-docs-site-is). To connect the first package, follow [from a package](/open-source/rubric/docs/publishing/from-a-package). For the settings your host needs, see [hosting a docs site](/open-source/rubric/docs/publishing/hosting-a-docs-site). This page explains how the parts work.
 
 ## A secret per project
 
@@ -25,17 +25,7 @@ On a `trusted` project the secret is as good as access to your server: anyone ho
 
 ## Storage disk
 
-`RUBRIC_DISK` names any filesystem disk in `config/filesystems.php`:
-
-| Host | `RUBRIC_DISK` |
-|---|---|
-| Your own server, or one Forge server | `local` |
-| Several Forge servers behind a load balancer | A bucket, such as `s3` |
-| Laravel Cloud, whose filesystem resets on every deploy | The disk name of an object storage bucket attached to the app |
-
-On a Forge site with zero-downtime deployments, check that `storage` is one of the site's shared paths before you use `local`. Otherwise each release has its own `storage` folder, and a deploy leaves the delivered docs behind.
-
-On Laravel Cloud you choose the disk name when you create the bucket, and Cloud configures the disk. Install `league/flysystem-aws-s3-v3` in the app, and redeploy after you attach the bucket.
+`RUBRIC_DISK` names any filesystem disk in `config/filesystems.php`. Use `local` on a single server that keeps its files between deploys, and a bucket everywhere else. [Hosting a docs site](/open-source/rubric/docs/publishing/hosting-a-docs-site) says what to set on each host.
 
 Each version is stored as one bundle file next to a `versions.json` that names its current revision. Bundles, manifests and rendered pages are kept in the cache store (`RUBRIC_CACHE_STORE`), so the disk is read once per revision, not on every request. Use a cache store that every server shares, such as Redis or the database, when there is more than one. Any store works, also one that limits the size of an entry, as memcached does: Rubric caches each file of a bundle on its own and splits anything larger than 256 KB into chunks, and a request reads only the files it needs. So does a store that keeps entries as text, as the database store and DynamoDB do: chunks end between characters, and files that aren't text are cached as base64.
 
