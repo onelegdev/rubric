@@ -9,4 +9,4 @@ Notes for working on `onelegdev/rubric`, not for its users. The whole folder is 
 | [todo.md](todo.md) | Open work, open decisions and things still to check. | Often |
 | [reviews/](reviews/) | Finished code and test reviews, named by date. Review numbers such as "7.4" in test comments and PRs point into the code review. | Never; add a new file per review |
 
-How a feature works for readers belongs in `docs/`. When a note here and a docs page disagree, the docs page describes the code and the note needs fixing.
+How a feature works for readers belongs in `docs/`. How the code fits together is in [`docs/07-contributing/`](../docs/07-contributing/01-how-rubric-works.md); these notes keep the reasons. When a note here and a docs page disagree, the docs page describes the code and the note needs fixing.

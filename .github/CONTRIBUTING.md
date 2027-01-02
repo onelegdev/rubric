@@ -4,6 +4,8 @@ Thank you for considering contributing to Rubric! Please review the following gu
 
 For significant changes, please open an issue first so we can discuss the approach.
 
+New to the code? [How Rubric works](../docs/07-contributing/01-how-rubric-works.md) explains the parts of the package and how they fit together, and [Making changes](../docs/07-contributing/02-making-changes.md) shows which files a change touches.
+
 ## Process
 
 1. Fork the project

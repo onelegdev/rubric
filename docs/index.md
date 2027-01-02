@@ -42,6 +42,8 @@ If you're new to Rubric, read in this order:
 
 Add the rest when you need it: [versions](/open-source/rubric/docs/writing-docs/versions), [live code](/open-source/rubric/docs/writing-docs/live-code), [kits](/open-source/rubric/docs/customizing/kits) and the [command reference](/open-source/rubric/docs/reference/commands).
 
+To work on Rubric itself, start with [How Rubric works](/open-source/rubric/docs/contributing/how-rubric-works).
+
 ## Words used in these docs
 
 | Word | What it means |
