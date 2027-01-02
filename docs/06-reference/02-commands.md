@@ -7,6 +7,7 @@ description: Every Artisan command Rubric adds.
 | Command | Where it runs | What it does |
 |---|---|---|
 | `rubric:install` | Once, in your app, and after layout changes | Publishes the config, checks the app layout and prints the Tailwind `@source` line |
+| `rubric:example {project?}` | In your app or package, to try Rubric | Writes example docs that show what Rubric can do |
 | `rubric:cache` | Production, during `optimize` | Builds the manifest and search index of every version of every project, and drops rendered pages |
 | `rubric:clear` | During `optimize:clear` | Clears cached manifests, search indexes, bundles and rendered pages |
 | `rubric:check {project?}` | CI | Renders every page and example and follows every internal link, failing on anything broken |
@@ -28,6 +29,23 @@ php artisan rubric:install --force
 ```
 
 Publishes `config/rubric.php`, keeping a file that exists unless you pass `--force`. Then finds the layout each project renders in, whether one it names or your app's `layouts::app` or `components.layouts.app`, and warns when it doesn't echo `$slot`, `$title`, or the description, canonical and noindex tags, with the lines to add. It also warns when the layout, or a view of your app that it includes, reads the signed-in user without checking that there is one, unless the project's `middleware` requires `auth`. It reads the files without rendering them, so still open a page while signed out. Last, it prints the `@source` line that lets your Tailwind build scan Rubric's views, relative to `resources/css/app.css`, unless that file already has it, and warns when that file gives Tailwind's classes a prefix. It changes no file but the config. See [layout](/open-source/rubric/docs/customizing/layout).
+
+## rubric:example
+
+```bash
+php artisan rubric:example
+php artisan rubric:example handbook
+```
+
+Writes a dozen short pages that show navigation, Markdown, live code, playgrounds and components, but not versions. Where they go depends on the project, which is `example` unless you name one:
+
+| Project | Folder | URL |
+|---|---|---|
+| Not in `config/rubric.php` | `resources/docs/{project}` | `/{project}`, once you add the project it prints to the config |
+| In `config/rubric.php` | The project's `source` path | The project's `prefix` |
+| In a package's workbench | `docs/` in the package, unless you name a configured project | `/docs`, or the prefix of the project that reads `docs/` |
+
+Links between the pages get the project's prefix. The command needs an empty folder and stops if there are files in it, and it refuses projects with versions or delivered docs. It doesn't change your config.
 
 ## rubric:cache and rubric:clear
 

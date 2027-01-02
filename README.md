@@ -34,7 +34,7 @@ composer require onelegdev/rubric
 php artisan rubric:install
 ```
 
-Then follow the guide that fits:
+To look around first, run `php artisan rubric:example`, which writes example docs to try out. Then follow the guide that fits:
 
 - **Docs in a Laravel app:** the [installation guide](https://onelegdev.com/open-source/rubric/docs/getting-started/install-in-an-app) takes you to your first page, and [publishing](https://onelegdev.com/open-source/rubric/docs/publishing/from-an-app) to production.
 - **Docs for a package:** the [package guide](https://onelegdev.com/open-source/rubric/docs/getting-started/install-in-a-package) sets up a preview in the package's own repository, with its own install command.

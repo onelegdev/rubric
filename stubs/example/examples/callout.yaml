@@ -1,0 +1,17 @@
+component: rubric::callout
+props:
+  variant:
+    type: select
+    options: [note, info, tip, warning, danger]
+    default: tip
+    description: The callout's colour and default title.
+  title:
+    type: text
+    default: Try it
+    max: 40
+    description: The title. Leave it empty for the variant's own.
+  slot:
+    type: text
+    default: Change a control and watch this callout follow.
+    max: 120
+    description: The callout's text.

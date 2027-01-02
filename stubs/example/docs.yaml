@@ -1,0 +1,21 @@
+# Optional settings for the sidebar. Without this file, folder names become the labels.
+groups:
+  01-getting-started: Start here
+  02-writing/03-code:
+    label: Code
+    style: collapsible
+    collapsed: false
+
+# Tabs above the page. Each one lists the top-level folders it holds.
+tabs:
+  Guide: [01-getting-started, 02-writing]
+  Interactive: [03-live-code, 04-components]
+
+# Links above the sidebar.
+pinned:
+  - title: Rubric's documentation
+    url: https://onelegdev.com/open-source/rubric/docs
+
+# Old paths, and the pages they lead to now.
+redirects:
+  start: getting-started/navigation
