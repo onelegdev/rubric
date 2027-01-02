@@ -25,19 +25,20 @@ Write Markdown files in a folder, point Rubric at the folder, and every file bec
 
 ## Where to start
 
-Pick the row that matches what you're documenting:
+Installing differs between an app and a package, so pick the row that matches what you're documenting:
 
-| You have | Do this | Guide |
+| You have | Start with | Then publish |
 |---|---|---|
-| An app, with docs in the same repository | Point a project at a folder in the app. This is the simplest setup, and the one to start with if you're unsure. | [Installation](/open-source/rubric/docs/getting-started/installation) |
-| A package, with docs next to its code | Preview the docs in the package's workbench while you write | [Workbench preview](/open-source/rubric/docs/getting-started/workbench-preview) |
-| Packages whose docs belong on one site | Build a docs site that the packages publish to | [Delivering docs](/open-source/rubric/docs/serving/delivering-docs) |
+| An app, with docs in the same repository. The simplest setup, and the one to start with if you're unsure | [Install in an app](/open-source/rubric/docs/getting-started/install-in-an-app) | [From an app](/open-source/rubric/docs/publishing/from-an-app) |
+| A package, with docs next to its code | [Install in a package](/open-source/rubric/docs/getting-started/install-in-a-package) | [From a package](/open-source/rubric/docs/publishing/from-a-package) |
+| Packages whose docs belong on one site | [Install in an app](/open-source/rubric/docs/getting-started/install-in-an-app), which becomes the docs site | [Publishing overview](/open-source/rubric/docs/publishing/overview) |
 
 If you're new to Rubric, read in this order:
 
-1. [Installation](/open-source/rubric/docs/getting-started/installation) takes you from an empty app to a published page.
+1. The installation guide from the table, until you have a page in your browser.
 2. [Pages and navigation](/open-source/rubric/docs/writing-docs/pages-and-navigation) shows how folders become a sidebar, and how to link pages.
 3. [Markdown](/open-source/rubric/docs/writing-docs/markdown) covers callouts and code blocks.
+4. [Publishing](/open-source/rubric/docs/publishing/overview) gets the docs to your readers.
 
 Add the rest when you need it: [versions](/open-source/rubric/docs/writing-docs/versions), [live code](/open-source/rubric/docs/writing-docs/live-code), [kits](/open-source/rubric/docs/customizing/kits) and the [command reference](/open-source/rubric/docs/reference/commands).
 

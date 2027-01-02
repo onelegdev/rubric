@@ -18,7 +18,7 @@ it('merges the defaults that the configuration page documents', function () {
         'search' => ['driver' => 'local'],
     ]);
 
-    $page = file_get_contents(dirname(__DIR__, 2).'/docs/01-getting-started/02-configuration.md');
+    $page = file_get_contents(dirname(__DIR__, 2).'/docs/06-reference/01-configuration.md');
     preg_match_all('/^\| `([a-z_]+\.[a-z_]+)` \|/m', $page, $documented);
 
     expect($documented[1])->toBe(array_keys(Arr::dot(Arr::except(config('rubric'), 'projects'))));

@@ -8,7 +8,7 @@ A kit is the set of Blade views that decides how sidebars, callouts and every ot
 
 | You want to | Do this | Keep in mind |
 |---|---|---|
-| Change colours | Change them in your Tailwind theme | Needs your [own layout](/open-source/rubric/docs/getting-started/installation#step-4-use-your-apps-design) |
+| Change colours | Change them in your Tailwind theme | Needs your [own layout](/open-source/rubric/docs/customizing/layout) |
 | Change one or a few components | [Override them](#override-a-component). **Recommended** | Applies to every project |
 | Match an app built with Flux | [The Flux kit](#the-flux-kit) | Needs `livewire/flux` and your own layout. Some components keep the default look |
 | Change most components, or give projects different looks | [Your own kit](#your-own-kit) | You maintain its views |
@@ -22,7 +22,7 @@ Create a view named after the component, and it replaces that component's markup
 <span {{ $attributes->class('rounded bg-indigo-600 px-1.5 text-xs text-white') }}>{{ $slot }}</span>
 ```
 
-Your Tailwind build has to generate the classes you use, so do this in your [own layout](/open-source/rubric/docs/getting-started/installation#step-4-use-your-apps-design). The standalone layout's stylesheet holds only the classes the default kit uses.
+Your Tailwind build has to generate the classes you use, so do this in your [own layout](/open-source/rubric/docs/customizing/layout). The standalone layout's stylesheet holds only the classes the default kit uses.
 
 The [table below](#components-and-their-props) lists every component and the props it receives. If the site has cached pages, run `php artisan rubric:clear` to see the change.
 

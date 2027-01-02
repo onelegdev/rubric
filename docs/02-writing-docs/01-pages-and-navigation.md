@@ -56,7 +56,7 @@ Rubric serves pages, not the other files in the docs folder. Put images in your 
 ![The dashboard](/images/docs/dashboard.png)
 ```
 
-Docs that are [delivered to a docs site](/open-source/rubric/docs/serving/delivering-docs) can't bring images along. Host those somewhere public and use the full `https://` URL.
+Docs that are [delivered to a docs site](/open-source/rubric/docs/publishing/overview) can't bring images along. Host those somewhere public and use the full `https://` URL.
 
 ## Headings and collapsible groups
 

@@ -22,7 +22,7 @@ it('renders every page of the package docs', function () {
 
     $slugs = array_keys((new Loader)->load(new PathSource(docsPath()))->pages);
 
-    expect($slugs)->toContain('', 'getting-started/installation', 'writing-docs/markdown');
+    expect($slugs)->toContain('', 'getting-started/install-in-an-app', 'writing-docs/markdown');
 
     foreach ($slugs as $slug) {
         $this->get('/open-source/rubric/docs/'.$slug)->assertOk();

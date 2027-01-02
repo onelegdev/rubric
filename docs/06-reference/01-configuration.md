@@ -1,10 +1,10 @@
 ---
-description: Projects, routes and layouts in config/rubric.php.
+description: Projects, routes, access and every other setting in config/rubric.php.
 ---
 
 # Configuration
 
-This page is a reference for `config/rubric.php`. To set up your first project, follow [installation](/open-source/rubric/docs/getting-started/installation) instead.
+This page is a reference for `config/rubric.php`. To set up your first project, follow [install in an app](/open-source/rubric/docs/getting-started/install-in-an-app) instead.
 
 ## Projects
 
@@ -44,7 +44,7 @@ These are all the keys, with their defaults:
 | `title` | The project's name. Defaults to its handle |
 | `prefix`, `domain` | Where its [routes](#routes) live. `prefix` defaults to `docs/{handle}` |
 | `middleware` | The middleware its pages run |
-| `layout` | The [layout](#layout) pages render in |
+| `layout` | The [layout](/open-source/rubric/docs/customizing/layout) pages render in |
 | `kit` | [How components look](/open-source/rubric/docs/customizing/kits) |
 | `package` | The Composer package whose installed version [runs examples live](/open-source/rubric/docs/writing-docs/live-code#versions-that-arent-installed) |
 | `trusted` | Whether its docs may [run code](#trust). `true` for the `path` driver, `false` for `disk` and `git` |
@@ -59,7 +59,7 @@ These are all the keys, with their defaults:
 | `disk` | A package's CI, which publishes them | You build a docs site for packages |
 | `git` | A git repository, which this app pulls | You build a docs site, and can't add a publishing step to the package's CI |
 
-[Delivering docs](/open-source/rubric/docs/serving/delivering-docs) explains `disk` and `git`, and what each can't do. Their `source.secret` gives the project a webhook secret of its own, in place of `webhook.secret`.
+The [publishing overview](/open-source/rubric/docs/publishing/overview) compares `disk` and `git`, and shows what each can't do. Their `source.secret` gives the project a webhook secret of its own, in place of `webhook.secret`.
 
 ## Mistakes in the config
 
@@ -87,34 +87,6 @@ Rubric::url('widgets', 'getting-started/installation');
 Rubric::url('widgets', 'getting-started/installation', '1.3.x');
 ```
 
-## Layout
-
-Set `layout` to the name of a view. We recommend [a layout made for docs](/open-source/rubric/docs/getting-started/installation#create-the-layout), such as `'layouts::docs'`, which is the file `resources/views/layouts/docs.blade.php`.
-
-With `layout` left as `null`, Rubric uses the first of these that exists:
-
-1. `layouts::app`, in `resources/views/layouts/app.blade.php`
-2. `components.layouts.app`, in `resources/views/components/layouts/app.blade.php`
-3. `rubric::layouts.standalone`, Rubric's own layout with a prebuilt stylesheet
-
-Name the standalone layout yourself to use it in an app that has one of the others.
-
-The standalone layout's header lets readers choose a light or dark theme, or follow their system, which is the default. The browser remembers the choice. In your own layout, dark mode follows your app's Tailwind setup.
-
-The layout receives these variables:
-
-| Variable | What it holds | If the layout leaves it out |
-|---|---|---|
-| `$slot` | The page | Pages are empty |
-| `$title` | The browser title | Every page has the same title |
-| `$description` | The page's description | Search engines don't get it |
-| `$canonical` | The page's canonical URL | It's still sent as a response header |
-| `$noindex` | Whether search engines should skip the page | It's still sent as a response header |
-
-A layout that wraps another one must pass them on, as in `<x-layouts::base :title="$title ?? null">`.
-
-The sidebar and the table of contents stick to the window 3.5rem from the top. If your layout has a sticky header of another height, set `--rubric-offset` to it, for example with the class `[--rubric-offset:5rem]` on `<body>`.
-
 ## Trust
 
 A trusted project's docs can run Blade and PHP on your server, so trust only docs you control:
@@ -128,7 +100,7 @@ A trusted project's docs can run Blade and PHP on your server, so trust only doc
 | [Playgrounds](/open-source/rubric/docs/writing-docs/playgrounds) | Run | Props table only |
 | Redirects to other sites | Yes | No |
 
-Projects with the `path` driver are trusted unless they set `trusted` to `false`. Projects with the `disk` or `git` driver are untrusted unless they set it to `true`. For those, whoever holds the webhook secret that signs for the project can run PHP on your server, so give them a [secret of their own](/open-source/rubric/docs/serving/delivering-docs#a-secret-per-project).
+Projects with the `path` driver are trusted unless they set `trusted` to `false`. Projects with the `disk` or `git` driver are untrusted unless they set it to `true`. For those, whoever holds the webhook secret that signs for the project can run PHP on your server, so give them a [secret of their own](/open-source/rubric/docs/publishing/running-a-docs-site#a-secret-per-project).
 
 ## Access
 
@@ -138,7 +110,7 @@ Docs are public by default. To require a signed-in user for a whole project, add
 'middleware' => ['web', 'auth'],
 ```
 
-To decide per reader, project or version, define a `viewRubric` gate. We recommend it for anything private: middleware runs when a reader opens a page, while Rubric also asks the gate on every search, every playground change and every call to the [MCP server](/open-source/rubric/docs/serving/agents-and-seo#mcp-server), which runs none of the project's middleware. The gate receives the project and the version being read, which is `null` for an unversioned project:
+To decide per reader, project or version, define a `viewRubric` gate. We recommend it for anything private: middleware runs when a reader opens a page, while Rubric also asks the gate on every search, every playground change and every call to the [MCP server](/open-source/rubric/docs/search-and-agents/agents-and-seo#mcp-server), which runs none of the project's middleware. The gate receives the project and the version being read, which is `null` for an unversioned project:
 
 ```php title="app/Providers/AppServiceProvider.php"
 use Illuminate\Support\Facades\Gate;
@@ -182,7 +154,7 @@ The rest of `config/rubric.php` applies to every project:
 | Key | Environment | Default | What it does |
 |---|---|---|---|
 | `storage.disk` | `RUBRIC_DISK` | `local` | The disk that keeps docs delivered by `rubric:publish` and `rubric:pull` |
-| `storage.path` | | `index` | The folder on that disk |
+| `storage.path` | | `rubric` | The folder on that disk |
 | `storage.max_bundle_size` | `RUBRIC_MAX_BUNDLE_SIZE` | 32 MiB | The largest bundle the docs site takes or reads, in bytes once unpacked |
 | `cache.store` | `RUBRIC_CACHE_STORE` | the app's default | The cache store for manifests, search indexes, bundles and rendered pages. Entries larger than 256 KB are split into chunks, so stores with a size limit such as memcached work. Chunks end between characters, so stores that keep text, such as the database, work too |
 | `webhook.secret` | `RUBRIC_WEBHOOK_SECRET` | none | Enables the webhook and signs requests for every project without a `source.secret` |
@@ -191,7 +163,7 @@ The rest of `config/rubric.php` applies to every project:
 | `queue.queue` | `RUBRIC_QUEUE` | the connection's default | The queue for those pulls |
 | `search.driver` | | `local` | `local`, or a class that implements `SearchDriver` |
 
-[Delivering docs](/open-source/rubric/docs/serving/delivering-docs) covers storage and the webhook, and [search](/open-source/rubric/docs/serving/search) covers the cache and the driver.
+[Running a docs site](/open-source/rubric/docs/publishing/running-a-docs-site) covers storage and the webhook, and [search](/open-source/rubric/docs/search-and-agents/search) covers the cache and the driver.
 
 `rubric:check` fails on an unknown key, a value of the wrong type, and a disk, cache store or queue connection that isn't defined in the app's `filesystems`, `cache` or `queue` config. It reads config only, so an unreachable bucket or store doesn't fail it.
 
@@ -216,5 +188,5 @@ php artisan vendor:publish --tag=rubric-lang
 The section reads config only, so it answers even when the storage disk or cache store is unreachable. `php artisan rubric:check` is what reads and checks the docs themselves.
 
 ```bash
-php artisan about --only=index
+php artisan about --only=rubric
 ```
