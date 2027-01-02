@@ -80,6 +80,7 @@ name: docs
 on:
   release:
     types: [released]
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -93,15 +94,31 @@ jobs:
       - run: vendor/bin/testbench rubric:check
         env:
           CACHE_STORE: array
-      - name: Publish the docs as the release's major version
+      - name: Publish the docs as their major version
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          vendor/bin/testbench rubric:publish widgets --label="${version%%.*}.x" --url=https://docs.example.com/rubric/webhook
+          label=()
+
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            label=(--label="${version%%.*}.x")
+          fi
+
+          vendor/bin/testbench rubric:publish widgets "${label[@]}" --url=https://docs.example.com/rubric/webhook
         env:
           RUBRIC_WEBHOOK_SECRET: ${{ secrets.RUBRIC_WEBHOOK_SECRET }}
 ```
 
-The label is made from the tag: `v1.4.0` and `v1.4.1` both publish as `1.x`, and `v2.0.0` as `2.x`. GitHub leaves pre-releases out of `released`, so a beta doesn't replace the docs of a stable version.
+For a release, the label is made from the tag: `v1.4.0` and `v1.4.1` both publish as `1.x`, and `v2.0.0` as `2.x`. GitHub leaves pre-releases out of `released`, so a beta doesn't replace the docs of a stable version.
+
+`workflow_dispatch` lets you [run the workflow by hand](#publish-without-a-release) from a branch. The label then comes from the [branch alias](#which-version-is-published) in the package's `composer.json`, so add one for `main`:
+
+```json title="composer.json"
+"extra": {
+    "branch-alias": {
+        "dev-main": "1.x-dev"
+    }
+}
+```
 
 GitHub runs the workflow as it is in the tagged commit, so add it, and the dev dependency on Rubric, to every branch you release from. Run `rubric:check` in the workflow that tests your pull requests too, so broken docs are found before the release.
 
@@ -112,6 +129,16 @@ GitHub runs the workflow as it is in the tagged commit, so add it, and the dev d
 Merge the workflow, then publish a release on GitHub. A tag alone doesn't start the workflow, and neither does a release that another workflow creates with the default `GITHUB_TOKEN`. When the workflow is done, the docs are live at `/docs/widgets`.
 
 `rubric:publish` renders every example and `+live` block against the code that is installed, so readers of this version see static previews of them on the docs site, even after newer versions are released.
+
+### Publish without a release
+
+If the latest release is older than the workflow, its tag doesn't contain the workflow, so you can't publish from it. Run the workflow from `main` instead, under **Actions** on GitHub or with the GitHub CLI:
+
+```bash
+gh workflow run docs.yml --ref main
+```
+
+This replaces the docs of that major version with what is on the branch. Do it only when the branch's docs match the latest release, or readers will see features they can't install yet.
 
 ### If publishing fails
 
@@ -164,7 +191,7 @@ The web server and PHP limit uploads too, often lower than Rubric does. nginx ta
 
 ## Which version is published
 
-The workflow above passes `--label`. Without it, the label comes from where Composer keeps it:
+The workflow above passes `--label` for a release. Without it, the label comes from where Composer keeps it:
 
 1. `--label=1.x`, when given;
 2. the branch alias in the package's `composer.json`, so `"dev-main": "1.x-dev"` publishes `main` as `1.x`;
@@ -185,7 +212,7 @@ versions:
   1.x: { status: maintained }
 ```
 
-`rubric:publish widgets` then sends every folder in one bundle, so it takes no `--label`: the folders name the versions. Leave it out of the [workflow](#step-3-add-the-workflow) too. Their options, `status`, `security_until` and `aliases`, travel with them, and the docs site's config overrides them. The bundle replaces the project's versions on the docs site, so deleting a folder removes its version. A version whose files didn't change keeps its revision.
+`rubric:publish widgets` then sends every folder in one bundle, so it takes no `--label`: the folders name the versions. Leave it out of the [workflow](#step-3-add-the-workflow) too, along with the lines that set it. Their options, `status`, `security_until` and `aliases`, travel with them, and the docs site's config overrides them. The bundle replaces the project's versions on the docs site, so deleting a folder removes its version. A version whose files didn't change keeps its revision.
 
 Only the folder that matches the installed version, or latest when the project sets no `package`, gets fresh snapshots. The others keep the snapshots committed with [`rubric:snapshot`](/open-source/rubric/docs/writing-docs/live-code), or show their examples as source, because their code isn't installed.
 

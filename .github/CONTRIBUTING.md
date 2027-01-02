@@ -49,7 +49,7 @@ Links between pages start with `/open-source/rubric/docs`. Check them, and the e
 CACHE_STORE=array vendor/bin/testbench rubric:check
 ```
 
-Publishing a release on GitHub also publishes its docs, through `.github/workflows/docs.yml`. The workflow needs the Actions variable `RUBRIC_WEBHOOK_URL` and the Actions secret `RUBRIC_WEBHOOK_SECRET`.
+Publishing a release on GitHub also publishes its docs, through `.github/workflows/docs.yml`. Maintainers can also run it by hand from `main`, but only when the docs there match the latest release. The workflow needs the Actions variable `RUBRIC_WEBHOOK_URL` and the Actions secret `RUBRIC_WEBHOOK_SECRET`.
 
 ## Lint
 
