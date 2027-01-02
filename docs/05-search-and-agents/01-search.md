@@ -33,7 +33,7 @@ Choose the cache store in `config/rubric.php`. `null` uses your app's default st
 
 ## Access
 
-The dialog asks the [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access) on every query, so a version a reader can't open is never searched for them. Queries count against the `rubric-search` [rate limiter](/open-source/rubric/docs/getting-started/configuration#rate-limits).
+The dialog asks the [`viewRubric` gate](/open-source/rubric/docs/reference/configuration#access) on every query, so a version a reader can't open is never searched for them. Queries count against the `rubric-search` [rate limiter](/open-source/rubric/docs/reference/configuration#rate-limits).
 
 ## Your own driver
 

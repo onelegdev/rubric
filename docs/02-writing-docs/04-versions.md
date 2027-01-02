@@ -13,8 +13,8 @@ A project is unversioned until it declares its versions. A folder never becomes 
 | Way | Choose it when | Keep in mind |
 |---|---|---|
 | A folder per version, declared in `config/rubric.php` | The docs live in the app that serves them. **Recommended** for an app | You copy the folder when a new version starts |
-| In git, with the code | A package publishes its docs with [each release](/open-source/rubric/docs/serving/package-workflow). **Recommended** for a package | Needs a [docs site](/open-source/rubric/docs/serving/delivering-docs). The docs folder holds no version folders |
-| A folder per version, declared in `docs.yaml` | A package keeps every version on `main` | A [docs site](/open-source/rubric/docs/serving/delivering-docs#version-folders-on-one-branch) receives all versions at once. You take snapshots of older versions yourself |
+| In git, with the code | A package publishes its docs with [each release](/open-source/rubric/docs/publishing/releases-and-versions). **Recommended** for a package | Needs a [docs site](/open-source/rubric/docs/publishing/overview). The docs folder holds no version folders |
+| A folder per version, declared in `docs.yaml` | A package keeps every version on `main` | A [docs site](/open-source/rubric/docs/publishing/releases-and-versions#version-folders-on-one-branch) receives all versions at once. You take snapshots of older versions yourself |
 
 With folders, only one version's examples run live. The others need [snapshots](/open-source/rubric/docs/writing-docs/live-code#versions-that-arent-installed), or show their source. When versions live in git, publishing takes the snapshots for you.
 
@@ -59,7 +59,7 @@ versions:
 
 `versions: folders` works here too, without options.
 
-The workbench preview and `rubric:snapshot` read version folders this way, and `rubric:publish` sends them all to a docs site in one bundle, as described under [delivering docs](/open-source/rubric/docs/serving/delivering-docs#version-folders-on-one-branch). `rubric:pull` takes one version per ref, so a pulled ref can't declare them.
+The workbench preview and `rubric:snapshot` read version folders this way, and `rubric:publish` sends them all to a docs site in one bundle, as described under [version folders on one branch](/open-source/rubric/docs/publishing/releases-and-versions#version-folders-on-one-branch). `rubric:pull` takes one version per ref, so a pulled ref can't declare them.
 
 ### Options
 

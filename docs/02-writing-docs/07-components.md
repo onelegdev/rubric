@@ -4,7 +4,7 @@ description: Tabs, code groups, cards, steps, file trees and tables in trusted d
 
 # Components
 
-Rubric's components are Blade tags you write on lines of their own in Markdown. They only render in [trusted projects](/open-source/rubric/docs/getting-started/configuration#trust); an untrusted project shows them as text. Where Markdown can do the same, prefer it, because it works everywhere:
+Rubric's components are Blade tags you write on lines of their own in Markdown. They only render in [trusted projects](/open-source/rubric/docs/reference/configuration#trust); an untrusted project shows them as text. Where Markdown can do the same, prefer it, because it works everywhere:
 
 | You want | Use | Instead of |
 |---|---|---|

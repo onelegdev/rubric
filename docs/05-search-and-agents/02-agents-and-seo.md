@@ -50,7 +50,7 @@ Mcp::web('mcp/docs', DocsServer::class);
 Mcp::local('docs', DocsServer::class);
 ```
 
-The server's route runs none of the project's `middleware`, so add authentication or `throttle` to it yourself, such as `->middleware('auth:sanctum')`. Every call asks the [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access), and the tools list only the projects the reader may see. Searches count against the same `rubric-search` rate limiter as the search dialog.
+The server's route runs none of the project's `middleware`, so add authentication or `throttle` to it yourself, such as `->middleware('auth:sanctum')`. Every call asks the [`viewRubric` gate](/open-source/rubric/docs/reference/configuration#access), and the tools list only the projects the reader may see. Searches count against the same `rubric-search` rate limiter as the search dialog.
 
 ## Search engines
 
@@ -58,7 +58,7 @@ The server's route runs none of the project's `middleware`, so add authenticatio
 - **Sitemaps.** Each project serves `sitemap.xml` below its prefix, listing canonical URLs only. Unmaintained versions are left out.
 - **noindex.** Pages, Markdown and `llms.txt` of unmaintained versions are sent with `X-Robots-Tag: noindex`.
 
-Markdown, `llms.txt` and sitemaps ask the [`viewRubric` gate](/open-source/rubric/docs/getting-started/configuration#access) like pages do.
+Markdown, `llms.txt` and sitemaps ask the [`viewRubric` gate](/open-source/rubric/docs/reference/configuration#access) like pages do.
 
 ## HTTP caching
 

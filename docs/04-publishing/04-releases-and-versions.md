@@ -1,11 +1,10 @@
 ---
-title: Package workflow
 description: A recommended way to branch, release and publish a package's docs, so readers see the version they install.
 ---
 
-# Package workflow
+# Releases and versions
 
-This page is for package authors who publish their docs to a [docs site](/open-source/rubric/docs/serving/delivering-docs). It describes one way to work with branches, releases and docs that keeps the three in step.
+This page is for package authors who publish their docs to a [docs site](/open-source/rubric/docs/publishing/overview). It describes one way to work with branches, releases and docs that keeps the three in step.
 
 `composer require acme/widgets` installs the latest release, not what is on `main`. The docs should describe that release too. If they were published on every push to `main`, readers would find features they can't install yet.
 
@@ -23,7 +22,7 @@ This page is for package authors who publish their docs to a [docs site](/open-s
 | You release `v1.4.1` from the same branch | `1.4.1` | `1.x` now describes 1.4.1 |
 | You release `v2.0.0` | `2.0.0` | `2.x` appears and becomes latest. `1.x` stays, with an "Older version" banner |
 
-The [workflow in the delivery guide](/open-source/rubric/docs/serving/delivering-docs#step-3-add-the-workflow) does this: it runs when a release is published on GitHub, checks out its tag and publishes the docs as that major version.
+The [workflow that publishes the docs](/open-source/rubric/docs/publishing/from-a-package#step-3-add-the-workflow) does this: it runs when a release is published on GitHub, checks out its tag and publishes the docs as that major version.
 
 ## Write docs with the code
 
@@ -52,7 +51,7 @@ Both update the same `0.x` docs. When you release `v1.0.0`, the docs site gets `
 
 ## Fix the docs between releases
 
-A corrected typo on `main` goes live with the next release. To publish it sooner, when `main` holds nothing in its docs that isn't released, [run the workflow by hand](/open-source/rubric/docs/serving/delivering-docs#publish-without-a-release) from `main`. You don't need a new release for that.
+A corrected typo on `main` goes live with the next release. To publish it sooner, when `main` holds nothing in its docs that isn't released, [run the workflow by hand](/open-source/rubric/docs/publishing/from-a-package#publish-without-a-release) from `main`. You don't need a new release for that.
 
 If `main` already documents features you aren't ready to release, publish the correction as a patch. Start from the latest tag and bring only the correction:
 
@@ -119,3 +118,30 @@ on:
 ```
 
 `2.x` now has an "Upcoming release" banner, and `/docs/widgets/next` leads to it. When you release `v2.0.0`, remove `default` from the docs site and delete the second workflow, or `main` goes on publishing unreleased changes to `2.x`.
+
+## Which version is published
+
+The [publishing workflow](/open-source/rubric/docs/publishing/from-a-package#step-3-add-the-workflow) passes `--label` for a release. Without it, the label comes from where Composer keeps it:
+
+1. `--label=1.x`, when given;
+2. the branch alias in the package's `composer.json`, so `"dev-main": "1.x-dev"` publishes `main` as `1.x`;
+3. a branch named like a version, such as `1.x` or `1.3.x`;
+4. a tag, such as `v3.0.0-beta.2`, which publishes as `3.0.0-beta.2`.
+
+A tag without `--label` therefore becomes a version of its own: `v1.4.0` publishes as `1.4.0`, not as `1.x`.
+
+On GitHub Actions the branch or tag comes from `GITHUB_REF_TYPE` and `GITHUB_REF_NAME`, so detached checkouts work too.
+
+## Version folders on one branch
+
+We recommend [publishing each release](#the-short-version) under its major version, because publishing then takes snapshots of each version's examples. A package can instead keep every version as a folder on `main`, declared in `docs/docs.yaml`:
+
+```yaml title="docs/docs.yaml"
+versions:
+  2.x:
+  1.x: { status: maintained }
+```
+
+`rubric:publish widgets` then sends every folder in one bundle, so it takes no `--label`: the folders name the versions. Leave it out of the [workflow](/open-source/rubric/docs/publishing/from-a-package#step-3-add-the-workflow) too, along with the lines that set it. Their options, `status`, `security_until` and `aliases`, travel with them, and the docs site's config overrides them. The bundle replaces the project's versions on the docs site, so deleting a folder removes its version. A version whose files didn't change keeps its revision.
+
+Only the folder that matches the installed version, or latest when the project sets no `package`, gets fresh snapshots. The others keep the snapshots committed with [`rubric:snapshot`](/open-source/rubric/docs/writing-docs/live-code), or show their examples as source, because their code isn't installed.

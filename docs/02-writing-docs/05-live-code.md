@@ -15,7 +15,7 @@ Docs about Blade and Livewire are best shown running. Choose how by what you wan
 | [Snippet](#snippets) | Source only | The code can't run on a page, or the project is untrusted | Nothing runs |
 | [Component tag](#components-in-markdown) | The result only | You want the component itself, not its code | Needs a trusted project, or shows as text |
 
-A project whose docs live in the app is trusted unless it sets `trusted` to `false`. Delivered docs must [opt in](/open-source/rubric/docs/getting-started/configuration#trust).
+A project whose docs live in the app is trusted unless it sets `trusted` to `false`. Delivered docs must [opt in](/open-source/rubric/docs/reference/configuration#trust).
 
 ## Live examples
 
@@ -124,7 +124,7 @@ The command renders every example and `+live` block of `1.x` against the current
 
 ## Checking docs
 
-`rubric:check` renders every page and example in every version and follows every internal link. In a package's workbench, [run it with `CACHE_STORE=array`](/open-source/rubric/docs/getting-started/workbench-preview#step-5-check-the-docs-in-ci). It fails on invalid frontmatter, broken links and redirects, missing snippets and examples that throw, so a package's CI fails when its docs break:
+`rubric:check` renders every page and example in every version and follows every internal link. In a package's workbench, [run it with `CACHE_STORE=array`](/open-source/rubric/docs/publishing/from-a-package#check-the-docs-in-ci). It fails on invalid frontmatter, broken links and redirects, missing snippets and examples that throw, so a package's CI fails when its docs break:
 
 ```bash
 php artisan rubric:check

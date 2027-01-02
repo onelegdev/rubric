@@ -1,11 +1,22 @@
 ---
-title: Workbench preview
-description: Write and preview a package's docs inside the package's own repository.
+description: Install Rubric in a package and preview its docs in the package's own repository.
 ---
 
-# Workbench preview
+# Install in a package
 
-A package has no app of its own to show docs in. [Orchestra Testbench](https://packages.tools/testbench) gives it one, called the workbench, and Rubric renders the package's `docs/` folder there. Readers get the docs later, from a [docs site](/open-source/rubric/docs/serving/delivering-docs).
+A package has no app of its own to show docs in. [Orchestra Testbench](https://packages.tools/testbench) gives it one, called the workbench, and Rubric renders the package's `docs/` folder there while you write. Readers get the docs later, when you [publish them](/open-source/rubric/docs/publishing/from-a-package) to a docs site.
+
+::: tip Documenting an app?
+Follow [install in an app](/open-source/rubric/docs/getting-started/install-in-an-app) instead. Do the same when you build the docs site itself, which is a Laravel app.
+:::
+
+## Requirements
+
+- PHP 8.3 or later
+- Laravel 12 or 13, which the package's own constraints must allow
+- Livewire 4, which Composer installs with Rubric if the package doesn't have it
+
+Rubric is a dev dependency here, so these apply only while you work on the package, not to the apps that install it.
 
 ## Step 1: Install Rubric and Testbench
 
@@ -48,7 +59,7 @@ When you save a file, the open page reloads. There's no Node process or file wat
 
 ## Step 4: Use the docs site's URL
 
-Skip this step if the docs site will serve the package at `/docs` too.
+Skip this step if the docs site will serve the package at `/docs` too. Otherwise do it before you write more pages, because changing the prefix later breaks the links you have written.
 
 Links between pages start with the project's prefix. If the preview lives at `/docs` and the docs site at `/docs/widgets`, a link that works in one is broken in the other. Give the workbench the same prefix as the docs site by configuring the project in the workbench's service provider:
 
@@ -78,16 +89,14 @@ workbench:
 
 Use the same handle, here `widgets`, on the docs site.
 
-## Step 5: Check the docs in CI
-
-```bash
-CACHE_STORE=array vendor/bin/testbench rubric:check
-```
-
-`CACHE_STORE=array` is needed because the workbench caches in a database that a fresh checkout doesn't have. Without it, the command fails with `no such table: cache`.
-
 ## Next steps
 
+Keep writing:
+
+- [Organize your pages](/open-source/rubric/docs/writing-docs/pages-and-navigation) into groups and tabs.
 - [Show running examples](/open-source/rubric/docs/writing-docs/live-code) of the package's components.
-- [Publish the docs](/open-source/rubric/docs/serving/delivering-docs) to a docs site from CI.
-- [Plan branches and releases](/open-source/rubric/docs/serving/package-workflow) so the docs match what readers install.
+
+Or get the docs to readers:
+
+- [Publish the docs](/open-source/rubric/docs/publishing/from-a-package) to a docs site from CI.
+- [Plan releases and versions](/open-source/rubric/docs/publishing/releases-and-versions) so the docs match what readers install.

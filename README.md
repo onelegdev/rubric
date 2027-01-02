@@ -22,8 +22,8 @@ The [documentation](https://onelegdev.com/open-source/rubric/docs) is written wi
 - **Live code.** [Examples run](https://onelegdev.com/open-source/rubric/docs/writing-docs/live-code) beside their highlighted source, and [playgrounds](https://onelegdev.com/open-source/rubric/docs/writing-docs/playgrounds) let readers try a component's props.
 - **Versions.** [Several versions](https://onelegdev.com/open-source/rubric/docs/writing-docs/versions) side by side, with banners, aliases and a version menu that keeps the reader on the same page.
 - **Kits.** Every component renders through the default Tailwind kit, Flux, or [a kit of your own](https://onelegdev.com/open-source/rubric/docs/customizing/kits).
-- **Search and agents.** A [⌘K search](https://onelegdev.com/open-source/rubric/docs/serving/search) with no service to run, plus [Markdown pages, `llms.txt`, sitemaps and an optional MCP server](https://onelegdev.com/open-source/rubric/docs/serving/agents-and-seo).
-- **Docs sites.** Packages [publish their docs from CI](https://onelegdev.com/open-source/rubric/docs/serving/delivering-docs) to a site that serves many projects, or the site pulls them from git.
+- **Search and agents.** A [⌘K search](https://onelegdev.com/open-source/rubric/docs/search-and-agents/search) with no service to run, plus [Markdown pages, `llms.txt`, sitemaps and an optional MCP server](https://onelegdev.com/open-source/rubric/docs/search-and-agents/agents-and-seo).
+- **Docs sites.** Packages [publish their docs from CI](https://onelegdev.com/open-source/rubric/docs/publishing/overview) to a site that serves many projects, or the site pulls them from git.
 
 ## Installation
 
@@ -36,8 +36,8 @@ php artisan rubric:install
 
 Then follow the guide that fits:
 
-- **Docs in a Laravel app:** the [installation guide](https://onelegdev.com/open-source/rubric/docs/getting-started/installation) takes you from the first page to production.
-- **Docs for a package:** the [workbench guide](https://onelegdev.com/open-source/rubric/docs/getting-started/workbench-preview) sets up a preview in the package's own repository, with its own install command.
+- **Docs in a Laravel app:** the [installation guide](https://onelegdev.com/open-source/rubric/docs/getting-started/install-in-an-app) takes you to your first page, and [publishing](https://onelegdev.com/open-source/rubric/docs/publishing/from-an-app) to production.
+- **Docs for a package:** the [package guide](https://onelegdev.com/open-source/rubric/docs/getting-started/install-in-a-package) sets up a preview in the package's own repository, with its own install command.
 
 ## Changelog
 

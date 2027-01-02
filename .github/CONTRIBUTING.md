@@ -25,7 +25,7 @@ For significant changes, please open an issue first so we can discuss the approa
 - A release is a tag, such as `v0.1.1`. Until 1.0, a new minor version may contain breaking changes, and a patch never does.
 - A major version gets a branch, such as `1.x`, only when `main` moves on to the next one. Fix its bugs on that branch, which is then merged into `main`.
 
-When a new major version starts on `main`, the branch alias in `composer.json` changes with it. [Package workflow](../docs/04-serving/04-package-workflow.md) describes the whole flow, and why docs are published with each release.
+When a new major version starts on `main`, the branch alias in `composer.json` changes with it. [Releases and versions](../docs/04-publishing/04-releases-and-versions.md) describes the whole flow, and why docs are published with each release.
 
 ## Setup
 

@@ -17,7 +17,7 @@ const host = join(root, 'build/tailwind-host');
 const cli = join(root, 'node_modules/@tailwindcss/cli/dist/index.mjs');
 
 // The colour families the kit's views use. A host app's theme has to keep
-// them, so docs/03-customizing/01-kits.md lists them: keep the two in step.
+// them, so docs/03-customizing/02-kits.md lists them: keep the two in step.
 const kitColours = ['amber', 'black', 'emerald', 'indigo', 'red', 'sky', 'white', 'zinc'];
 
 function tailwind(cwd, input) {
