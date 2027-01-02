@@ -171,6 +171,25 @@ it('shows the tab that holds the page and lists only its sidebar', function () {
     $this->get('/docs/tabbed/llms.txt')->assertOk()->assertSeeInOrder(['## Guide', '- [Home]', '### Guides', '- [Setup]', '## API', '### Api', '- [Client]'], false);
 });
 
+it('gives the header, tabs and page the width and margins that a layout can set', function () {
+    $this->docs = docsFolder([
+        'docs.yaml' => "tabs:\n  Guide: [guides]\n  API: [api]\n",
+        'index.md' => '# Home',
+        'guides/setup.md' => '# Setup',
+        'api/client.md' => '# Client',
+    ]);
+
+    $this->withProjects(['tabbed' => ['source' => ['driver' => 'path', 'path' => $this->docs]]]);
+
+    $html = (string) $this->get('/docs/tabbed')->assertOk()->getContent();
+
+    $measures = 'max-w-\(--rubric-width,var\(--breakpoint-2xl\)\)[^"]* px-\(--rubric-gutter,1rem\) sm:px-\(--rubric-gutter,1.5rem\) lg:px-\(--rubric-gutter,2rem\)"';
+
+    expect($html)->toMatch('#<header[^>]*>\s*<div class="[^"]*'.$measures.'#')
+        ->and($html)->toMatch('#<nav aria-label="[^"]*" class="[^"]*'.$measures.'#')
+        ->and($html)->toMatch('#data-rubric-project="tabbed"[^>]*class="[^"]*'.$measures.'#');
+});
+
 it('lets the app\'s own routes win over a project at the site root', function () {
     $this->withProjects([
         'handbook' => [

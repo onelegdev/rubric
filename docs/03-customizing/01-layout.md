@@ -87,6 +87,30 @@ Name the standalone layout yourself to use it in an app that has one of the othe
 
 A layout that wraps another one must pass them on, as in `<x-layouts::base :title="$title ?? null">`.
 
+## Width and margins
+
+The docs are at most 96rem (1536px) wide, Tailwind's `2xl` breakpoint, with a margin of 1 to 2rem on each side. If your header has other measures, set two variables in your layout, for example on `<body>`, and the docs line up with it at any width:
+
+```blade title="resources/views/layouts/docs.blade.php"
+<body class="[--rubric-width:80rem] [--rubric-gutter:5%]">
+```
+
+| Variable | What it sets | Default |
+|---|---|---|
+| `--rubric-width` | The maximum width, with the margins included | `96rem` |
+| `--rubric-gutter` | The margin on each side, inside that width | `1rem`, `1.5rem` from the `sm` breakpoint, `2rem` from `lg` |
+
+Use the values that your header uses:
+
+| Your site | Set |
+|---|---|
+| Another maximum width | `[--rubric-width:80rem]` |
+| Its own margins | `[--rubric-gutter:5%]` |
+| Full width | `[--rubric-width:100%]` |
+| The layout already puts `$slot` in a container with a width and margins | `[--rubric-width:100%] [--rubric-gutter:0px]` |
+
+A gutter you set applies on every screen size. To change it with the screen, add breakpoints: `[--rubric-gutter:1rem] lg:[--rubric-gutter:5%]`. Write zero with a unit, as in `0px`.
+
 ## Dark mode and sticky headers
 
 The standalone layout's header lets readers choose a light or dark theme, or follow their system, which is the default. The browser remembers the choice. In your own layout, dark mode follows your app's Tailwind setup.
@@ -99,5 +123,6 @@ The sidebar and the table of contents stick to the window 3.5rem from the top. I
 |---|---|
 | A server error only when signed out | The layout expects a signed-in user. Use a [layout of your own](#create-the-layout) |
 | "Vite manifest not found" | Run `npm run build`, or keep `npm run dev` running |
+| Docs that don't line up with your header, or have double margins | Set [`--rubric-width` and `--rubric-gutter`](#width-and-margins) |
 | Pages without styling | Add the [`@source` line](#let-tailwind-style-rubrics-views) and build again |
 | The same browser title on every page | Echo `$title` in the layout's `<head>` |
