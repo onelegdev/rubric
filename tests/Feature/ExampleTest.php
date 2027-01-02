@@ -40,7 +40,8 @@ it('writes both examples for a new project and prints config that serves them', 
     try {
         expect(Artisan::call('rubric:example', ['project' => $handle]))->toBe(0);
 
-        $output = Artisan::output();
+        // The console ends its lines with \r\n on Windows.
+        $output = str_replace("\r\n", "\n", Artisan::output());
         preg_match_all("/^ *'example-.*?^ *\],$/ms", $output, $matches);
 
         expect($matches[0])->toHaveCount(2)
