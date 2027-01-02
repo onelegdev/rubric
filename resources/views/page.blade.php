@@ -7,13 +7,14 @@
     @if ($version) data-rubric-version="{{ $version->label }}" @endif
     class="mx-auto flex w-full max-w-(--breakpoint-2xl) items-start gap-10 px-4 sm:px-6 lg:px-8"
 >
-    <aside class="sticky top-(--rubric-offset,3.5rem) hidden w-64 shrink-0 py-8 lg:block">
-        <x-rubric::search-trigger class="mb-3 w-full" />
+    {{-- The navigation gets the height that search and versions leave; @persist wraps it in an element of its own. --}}
+    <aside class="sticky top-(--rubric-offset,3.5rem) hidden max-h-[calc(100vh-var(--rubric-offset,3.5rem))] w-64 shrink-0 flex-col py-8 lg:flex [&>[x-persist]]:flex [&>[x-persist]]:min-h-0">
+        <x-rubric::search-trigger class="mb-3 w-full shrink-0" />
 
-        <x-rubric::version-switcher :versions="$versions" :current="$version" class="mb-6 pr-2" />
+        <x-rubric::version-switcher :versions="$versions" :current="$version" class="mb-6 shrink-0 pr-2" />
 
         @persist($persist)
-            <x-rubric::sidebar :project="$project" :navigation="$sidebar" :url="$url" :current="$page->slug" class="max-h-[calc(100vh-var(--rubric-offset,3.5rem)-4rem)] overflow-y-auto pr-2" />
+            <x-rubric::sidebar :project="$project" :navigation="$sidebar" :url="$url" :current="$page->slug" class="min-w-0 flex-1 overflow-y-auto pr-2" />
         @endpersist
     </aside>
 
