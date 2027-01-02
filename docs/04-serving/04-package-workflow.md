@@ -52,9 +52,9 @@ Both update the same `0.x` docs. When you release `v1.0.0`, the docs site gets `
 
 ## Fix the docs between releases
 
-A corrected typo on `main` goes live with the next release. To publish it sooner, release a patch.
+A corrected typo on `main` goes live with the next release. To publish it sooner, when `main` holds nothing in its docs that isn't released, [run the workflow by hand](/open-source/rubric/docs/serving/delivering-docs#publish-without-a-release) from `main`. You don't need a new release for that.
 
-If `main` already holds features you aren't ready to release, start from the latest tag instead and bring only the correction:
+If `main` already documents features you aren't ready to release, publish the correction as a patch. Start from the latest tag and bring only the correction:
 
 ```bash
 git switch -c fix-docs v1.4.0
