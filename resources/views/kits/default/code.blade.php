@@ -30,7 +30,7 @@
         <figcaption class="border-b border-zinc-200 bg-zinc-50 py-2 pr-20 pl-4 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">{{ $title }}</figcaption>
     @endif
 
-    <div x-ref="code" class="text-[0.8125rem] leading-6 [&_code]:grid [&_code]:w-max [&_code]:min-w-full [&_pre]:m-0 [&_pre]:overflow-x-auto [&_pre]:py-4 [&_.line]:px-4 [&_.line.highlight]:bg-amber-300/15 [&_.line.highlight]:shadow-[inset_3px_0_0_var(--color-amber-400)] dark:[&_.phiki]:bg-(--phiki-dark-background-color)! dark:[&_.phiki]:text-(--phiki-dark-color)! dark:[&_.phiki_.token]:text-(--phiki-dark-color)!">
+    <div x-ref="code" class="text-[0.8125rem] leading-6 [&_code]:grid [&_code]:w-max [&_code]:min-w-full [&_pre]:m-0 [&_pre]:overflow-x-auto [&_pre]:py-4 [&_.line]:px-4 [&_.line.highlight]:bg-zinc-500/10 [&_.line.highlight]:shadow-[inset_3px_0_0_var(--color-zinc-400)] dark:[&_.line.highlight]:bg-zinc-400/20 dark:[&_.phiki]:bg-(--phiki-dark-background-color)! dark:[&_.phiki]:text-(--phiki-dark-color)! dark:[&_.phiki_.token]:text-(--phiki-dark-color)!">
         {{ $slot }}
     </div>
 
