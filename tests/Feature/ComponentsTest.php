@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\File;
 use Onelegdev\Rubric\Content\Navigation;
 use Onelegdev\Rubric\Content\NavigationGroup;
 use Onelegdev\Rubric\Content\NavigationItem;
@@ -11,19 +12,42 @@ use Onelegdev\Rubric\Kits\FileTree;
 use Onelegdev\Rubric\Markdown\Renderer;
 use Onelegdev\Rubric\Tests\TestCase;
 
-it('shows breadcrumbs above a page in a group', function () {
+it('starts the breadcrumbs with the project', function () {
     $this->withProjects(['widgets' => [
         'title' => 'Widgets',
         'source' => ['driver' => 'path', 'path' => TestCase::fixture('widgets')],
         'versions' => 'folders',
     ]]);
 
-    $html = $this->get('/docs/widgets/getting-started/installation')->assertOk()->getContent();
+    $breadcrumbs = function (string $url): string {
+        preg_match('#<nav[^>]*data-rubric-breadcrumbs.*?</nav>#s', $this->get($url)->assertOk()->getContent(), $match);
 
-    expect($html)->toContain('data-rubric-breadcrumbs')
-        ->toMatch('#<span>Getting started</span>.*<span aria-current="page"[^>]*>Installation</span>#s');
+        return $match[0] ?? '';
+    };
 
-    expect($this->get('/docs/widgets')->assertOk()->getContent())->not->toContain('data-rubric-breadcrumbs');
+    expect($breadcrumbs('/docs/widgets/getting-started/installation'))
+        ->toMatch('#<a href="[^"]*/docs/widgets"[^>]*>Widgets</a>.*<span>Getting started</span>.*<span aria-current="page"[^>]*>Installation</span>#s')
+        ->and($breadcrumbs('/docs/widgets/1.3.x/getting-started/installation'))
+        ->toMatch('#<a href="[^"]*/docs/widgets/1\.3\.x"[^>]*>Widgets</a>#')
+        ->and($breadcrumbs('/docs/widgets'))
+        ->toMatch('#<span aria-current="page"[^>]*>Widgets</span>#')
+        ->not->toContain('<a ');
+});
+
+it('shows the project above a page outside any group', function () {
+    $path = sys_get_temp_dir().'/rubric-breadcrumbs-'.bin2hex(random_bytes(4));
+    File::ensureDirectoryExists($path);
+    File::put($path.'/index.md', '# Welcome');
+    File::put($path.'/changelog.md', '# Changelog');
+
+    try {
+        $this->withProjects(['widgets' => ['title' => 'Widgets', 'source' => ['driver' => 'path', 'path' => $path]]]);
+
+        expect($this->get('/docs/widgets/changelog')->assertOk()->getContent())
+            ->toMatch('#data-rubric-breadcrumbs.*<a href="[^"]*/docs/widgets"[^>]*>Widgets</a>.*<span aria-current="page"[^>]*>Changelog</span>#s');
+    } finally {
+        File::deleteDirectory($path);
+    }
 });
 
 it('traces a page through its tab and groups', function () {

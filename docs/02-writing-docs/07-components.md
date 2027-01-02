@@ -168,7 +168,7 @@ Markdown tables cover most needs. `<x-rubric::table>` draws one through the kit 
 
 ## Breadcrumbs
 
-Pages inside a group or tab show breadcrumbs above the content, from the sidebar's groups, as on this page. Override `breadcrumbs` in a kit to change or hide them. Each item has a `label` and an optional `href`; the last item is the current page:
+Every page shows breadcrumbs above the content: the project's title, which links to its landing page, then the tab and groups that hold the page. Readers see which project they are in even when your layout doesn't name it. The landing page shows only the title. Override `breadcrumbs` in a kit to change or hide them. Each item has a `label` and an optional `href`; the last item is the current page:
 
 ```blade
 <x-rubric::breadcrumbs :items="[['label' => 'Customizing', 'href' => '/open-source/rubric/docs/customizing/kits'], ['label' => 'Kits']]" />
