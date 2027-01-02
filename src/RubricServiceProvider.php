@@ -14,6 +14,7 @@ use Onelegdev\Rubric\Console\AboutSection;
 use Onelegdev\Rubric\Console\Commands\CacheCommand;
 use Onelegdev\Rubric\Console\Commands\CheckCommand;
 use Onelegdev\Rubric\Console\Commands\ClearCommand;
+use Onelegdev\Rubric\Console\Commands\ExampleCommand;
 use Onelegdev\Rubric\Console\Commands\InstallCommand;
 use Onelegdev\Rubric\Console\Commands\KitCommand;
 use Onelegdev\Rubric\Console\Commands\PublishCommand;
@@ -111,6 +112,7 @@ class RubricServiceProvider extends ServiceProvider
             CacheCommand::class,
             CheckCommand::class,
             ClearCommand::class,
+            ExampleCommand::class,
             InstallCommand::class,
             KitCommand::class,
             PublishCommand::class,

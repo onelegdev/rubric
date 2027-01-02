@@ -34,6 +34,7 @@ Use this skill when a Laravel app or package documents itself with `onelegdev/ru
 ],
 ```
 
+- To see the features in use, run `php artisan rubric:example {project?}`: it writes example docs to `resources/docs/example`, and the same docs in four versions to `resources/docs/example-versions`, and prints both projects to add to the config. In a package it writes only the versioned docs, to `docs/`. It stops if a folder has files.
 - Prefer a layout made for docs, `resources/views/layouts/docs.blade.php` with `'layout' => 'layouts::docs'`. With `null`, a starter kit's `layouts::app` is used, whose sidebar reads `auth()->user()` and fails for guests; `rubric:check` doesn't render layouts, so open a page signed out. `'layout' => 'rubric::layouts.standalone'` needs no Node build but has none of the app's header, footer or theme, and doesn't support the Flux kit.
 - Inside the app's layout, add `@source "../../vendor/onelegdev/rubric/resources/views";` to the app's Tailwind CSS. The standalone layout needs no build. The default kit's classes are unprefixed and use Tailwind's `amber`, `black`, `emerald`, `indigo`, `red`, `sky`, `white` and `zinc` colours: an app with a Tailwind prefix needs the standalone layout or its own kit, and a theme that replaces the palette must define those families.
 - Link to pages with `Onelegdev\Rubric\Facades\Rubric::url('handbook', 'getting-started/installation', '1.x')`; the version is optional. Routes are named `rubric.{project}.*`.

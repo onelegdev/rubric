@@ -1,0 +1,6 @@
+# Each version is a folder. The highest stable one, here 2.x, is the latest.
+versions:
+  3.0.0-beta.1: { aliases: [beta] }
+  2.x:
+  1.x: { status: maintained }
+  0.x: { status: unmaintained }

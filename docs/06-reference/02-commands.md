@@ -7,6 +7,7 @@ description: Every Artisan command Rubric adds.
 | Command | Where it runs | What it does |
 |---|---|---|
 | `rubric:install` | Once, in your app, and after layout changes | Publishes the config, checks the app layout and prints the Tailwind `@source` line |
+| `rubric:example {project?}` | In your app or package, to try Rubric | Writes example docs, with and without versions |
 | `rubric:cache` | Production, during `optimize` | Builds the manifest and search index of every version of every project, and drops rendered pages |
 | `rubric:clear` | During `optimize:clear` | Clears cached manifests, search indexes, bundles and rendered pages |
 | `rubric:check {project?}` | CI | Renders every page and example and follows every internal link, failing on anything broken |
@@ -28,6 +29,26 @@ php artisan rubric:install --force
 ```
 
 Publishes `config/rubric.php`, keeping a file that exists unless you pass `--force`. Then finds the layout each project renders in, whether one it names or your app's `layouts::app` or `components.layouts.app`, and warns when it doesn't echo `$slot`, `$title`, or the description, canonical and noindex tags, with the lines to add. It also warns when the layout, or a view of your app that it includes, reads the signed-in user without checking that there is one, unless the project's `middleware` requires `auth`. It reads the files without rendering them, so still open a page while signed out. Last, it prints the `@source` line that lets your Tailwind build scan Rubric's views, relative to `resources/css/app.css`, unless that file already has it, and warns when that file gives Tailwind's classes a prefix. It changes no file but the config. See [layout](/open-source/rubric/docs/customizing/layout).
+
+## rubric:example
+
+```bash
+php artisan rubric:example
+php artisan rubric:example handbook
+```
+
+Writes example docs that show navigation, Markdown, live code, playgrounds and components, as two projects whose home pages link to each other:
+
+| Project | Folder | URL | Shows |
+|---|---|---|---|
+| `example` | `resources/docs/example` | `/example` | A dozen short pages in one version |
+| `example-versions` | `resources/docs/example-versions` | `/example-versions` | The same pages as the latest of four [versions](/open-source/rubric/docs/writing-docs/versions), beside an upcoming one, an older one and one that is no longer maintained |
+
+It prints both projects to add to `config/rubric.php`, and doesn't change the file itself. Name a project to use another handle than `example`. A project that is in the config already gets the pages in its own folder, with links under its own prefix.
+
+In a package's workbench it writes only the docs with versions, to the package's `docs/` folder, and they need no config.
+
+The command needs empty folders: if one of them has files, it writes nothing. It also refuses projects with versions in their config and delivered docs.
 
 ## rubric:cache and rubric:clear
 

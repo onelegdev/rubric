@@ -32,12 +32,26 @@ If the package has no `testbench.yaml` yet, create the workbench. This also adds
 vendor/bin/testbench workbench:install
 ```
 
-## Step 2: Write a page
+## Step 2: Write your first pages
+
+::: tip Want to look around first?
+If the package has no `docs/` folder yet, run `vendor/bin/testbench rubric:example` instead of creating the files. It fills `docs/` with example pages in four versions. Delete them before you write your own.
+:::
+
+Create two files:
 
 ```markdown title="docs/index.md"
 # Widgets
 
 Buttons and modals for Livewire.
+```
+
+```markdown title="docs/01-getting-started/01-installation.md"
+# Installation
+
+::: tip
+Install the package with `composer require acme/widgets`.
+:::
 ```
 
 ## Step 3: Open the docs
@@ -53,7 +67,9 @@ workbench:
 composer serve
 ```
 
-Open the address it prints. You need no `config/rubric.php`: when no projects are configured, Rubric registers `docs/` at `/docs`. The project's handle is the package's name without its vendor, so `acme/widgets` becomes `widgets`. It uses the standalone layout.
+Open the address it prints. You see the first page, with the second one in the sidebar. Folder names became the sidebar and the URL, and the `01-` prefixes only set the order.
+
+You need no `config/rubric.php`: when no projects are configured, Rubric registers `docs/` at `/docs`. The project's handle is the package's name without its vendor, so `acme/widgets` becomes `widgets`. It uses the standalone layout.
 
 When you save a file, the open page reloads. There's no Node process or file watcher to run.
 

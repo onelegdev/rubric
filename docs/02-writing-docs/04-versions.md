@@ -6,6 +6,8 @@ description: Serve several versions of a project, each with its own banner and U
 
 Skip this page if your docs have one version, as an app's or a handbook's do.
 
+To see versions in use, [write example docs](/open-source/rubric/docs/reference/commands#rubricexample) with `php artisan rubric:example` and open `/example-versions`.
+
 A project is unversioned until it declares its versions. A folder never becomes a version from its name alone, so a section called `2024/` stays a section.
 
 ## Choose where versions live
